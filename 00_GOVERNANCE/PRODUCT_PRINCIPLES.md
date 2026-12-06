@@ -1,79 +1,79 @@
-# REDI Product Principles
+# REDI 产品原则
 
-- Document status: P0 governance baseline
-- Version: 1.0
-- Authority: Enduring product and architecture principles
+- 文件状态：P0 项目治理基线
+- 版本：1.0（中文修订）
+- 权威职责：规定长期有效的产品与架构原则
 
-## 1. Agent-native, not chatbot-added
+## 1. 智能体原生，而非事后添加聊天机器人
 
-REDI is designed around agents that understand context, plan work, use tools, collaborate, verify results, and support accountable decisions. A conversational interface may be one interaction mode, but it is not the product's defining architecture.
+REDI 围绕能够理解情境、规划工作、使用工具、开展协作、验证结果并辅助责任决策的智能体进行设计。对话界面可以是交互方式之一，但不是产品的定义性架构。
 
-Multi-agent collaboration is a foundational requirement. The architecture must support coordinated work without assuming that every function requires a separate agent.
+多智能体协作是基础要求，但不意味着每项功能都必须配置一个独立智能体。
 
-## 2. Business outcomes before agent count
+## 2. 业务结果优先于智能体数量
 
-Organize agents around meaningful business responsibilities and collaboration boundaries. Do not create agents merely to increase their number or mirror every menu, feature, or professional label.
+应围绕真实业务职责和协作边界组织智能体，不得为了增加数量，或机械对应每个菜单、功能和专业名称而拆分智能体。
 
-Use deterministic tools and workflow steps where they are more reliable, economical, and auditable than autonomous agents.
+当确定性工具或工作流节点比自主智能体更可靠、经济且易于审计时，应优先采用前者。
 
-## 3. Shared context, bounded access
+## 3. 上下文共享，访问有边界
 
-Agents should work from governed enterprise and project context rather than isolated, manually repeated prompts. Context must be scoped by enterprise, project, typology, profession, and task, with access controlled by authorization.
+智能体应基于受治理的企业和项目上下文工作，而不是依赖彼此孤立、反复手工输入的提示词。上下文应按企业、项目、业态、专业和任务划分范围，并由权限控制访问。
 
-Shared task context, agent-local execution state, and approved long-term knowledge are distinct information classes.
+任务共享上下文、智能体局部执行状态和经批准的长期知识属于不同的信息类别。
 
-## 4. Evidence before confident conclusions
+## 4. 结论必须有证据支撑
 
-Material professional findings and recommendations should be traceable to source documents, project conditions, standards, calculations, or other identifiable evidence. Agents must distinguish facts, interpretations, assumptions, uncertainty, and missing information.
+重要专业发现和建议应能够追溯到来源文件、项目条件、标准、计算结果或其他可识别证据。智能体必须区分事实、解释、假设、不确定性和缺失信息。
 
-An agent's assertion is not evidence merely because another agent repeats or agrees with it.
+某个智能体的陈述不会因为另一个智能体重复或赞同，就自动成为证据。
 
-## 5. Independent verification and disagreement handling
+## 5. 独立验证与分歧处理
 
-Important outputs should be subject to proportionate verification. The architecture must support independent checking, conflicting evidence, professional disagreement, escalation, and human adjudication.
+重要输出应接受与风险相匹配的验证。架构必须支持独立检查、证据冲突、专业分歧、升级处理和人工裁决。
 
-Consensus among agents must not be treated as proof of correctness.
+多个智能体达成一致，不得被视为结论正确的证明。
 
-## 6. Human authority and accountability
+## 6. 人类权威与责任可追溯
 
-Agents may analyze, recommend, prepare, and execute explicitly authorized tasks. They do not automatically acquire authority to approve professional conclusions, accept project risks, approve changes, or make business decisions.
+智能体可以分析、建议、准备材料，并执行明确授权的任务。但智能体不会自动获得专业结论审批权、项目风险接受权、变更批准权或业务决策权。
 
-Human approval points and accountable roles must be explicit wherever the business or professional context requires them.
+凡业务或专业情境要求人工承担责任的环节，都必须明确人工审批点和责任角色。
 
-## 7. Typology independence with platform consistency
+## 7. 业态独立与平台统一并存
 
-The platform provides common identity, project, task, permission, context, workflow, evidence, and governance mechanisms.
+平台统一提供身份、项目、任务、权限、上下文、工作流、证据和治理机制。
 
-Each typology defines its own business model, professional structure, stages, rules, and workflow configuration. Platform consistency must not erase meaningful typology differences.
+各业态定义自己的业务模型、专业结构、阶段、规则和工作流配置。平台一致性不得抹平真实存在的业态差异。
 
-## 8. Profession belongs to its typology
+## 8. 专业体系归属于业态
 
-A profession's responsibilities, standards, deliverables, and workflows are defined in the context of the typology in which it operates. Reusable capabilities and methods may be shared across typologies, but shared capability does not imply identical professional rules.
+专业职责、标准、成果和工作流，应在其所属业态的业务情境中定义。可复用的能力与方法可以跨业态共享，但能力共享不代表专业规则必须相同。
 
-## 9. Management mechanisms are horizontal
+## 9. 管理机制横向统一
 
-Common management mechanisms are platform capabilities. Typologies configure their own management rules, stages, gates, approvals, and professional interfaces using those mechanisms.
+通用管理机制属于平台能力。各业态通过这些机制配置自己的管理规则、阶段、关口、审批和专业接口。
 
-Do not hard-code one typology's management process as the universal platform process.
+不得将某一个业态的管理流程硬编码为全平台通用流程。
 
-## 10. Knowledge is governed, not merely accumulated
+## 10. 知识必须受治理，而非简单累积
 
-Separate industry knowledge, typology knowledge, professional knowledge, enterprise standards, project materials, and expert experience. Preserve source, version, applicability, approval status, and provenance.
+应区分行业知识、业态知识、专业知识、企业标准、项目资料和专家经验，并保留来源、版本、适用范围、审批状态和来源链路。
 
-Unverified agent output must not silently become approved enterprise knowledge.
+未经验证的智能体输出不得悄然进入已批准的企业知识体系。
 
-## 11. Extensible and replaceable architecture
+## 11. 架构可扩展、组件可替换
 
-New typologies, professions, agents, models, tools, workflows, and knowledge packages should connect through explicit contracts. Replaceability must be considered at architecture time, while avoiding premature abstraction unsupported by real use cases.
+新业态、专业、智能体、模型、工具、工作流和知识包应通过明确合同接入。架构阶段应考虑可替换性，同时避免脱离真实场景的过度抽象。
 
-## 12. Reliability, cost, and observability are product qualities
+## 12. 可靠性、成本和可观测性属于产品质量
 
-Multi-agent orchestration must account for latency, model and tool costs, retries, partial failure, cancellation, resumability, traceability, and operational monitoring. More agent calls are not inherently better.
+多智能体编排必须考虑延迟、模型与工具成本、重试、局部失败、取消、恢复执行、可追溯性和运行监控。调用更多智能体不天然意味着效果更好。
 
-## 13. Start narrow, architect for extension
+## 13. 起步范围聚焦，架构为扩展留位
 
-The initial MVP is residential development × landscape. Build enough architecture to protect future extension, but do not implement every future typology or profession before validating the first business loop.
+首期 MVP 为住宅业态 × 景观专业。架构应充分保护未来扩展，但在首个业务闭环得到验证之前，不提前实现所有未来业态和专业。
 
-## 14. Practical value over technical spectacle
+## 14. 实际价值优先于技术炫示
 
-Evaluate REDI by whether it improves real design-management work: better context understanding, more useful professional analysis, clearer coordination, fewer missed issues, faster traceable review, and better preservation of organizational experience.
+评价 REDI，应看它是否真正改善设计管理工作：更准确地理解项目情境、更有用的专业分析、更清晰的协同、更少的遗漏、更高效且可追溯的审查，以及更好的组织经验沉淀。
