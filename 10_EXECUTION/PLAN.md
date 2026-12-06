@@ -4,7 +4,7 @@
 - Version: 1.0
 - Status: ACTIVE
 - Authority: The only overall execution plan for REDI
-- Current phase: P0 governance baseline establishment and verification
+- Current phase: P1 overall architecture design — READY TO START
 - Next phase: P1 overall architecture design
 - Production engineering: NOT AUTHORIZED
 
@@ -41,8 +41,8 @@ Authoritative sources:
 
 | Phase | Name | Purpose | Status |
 |---|---|---|---|
-| P0 | Project governance baseline | Establish governance, authority, decisions, and this plan | IN_PROGRESS — repository baseline created; consistency verification pending |
-| P1 | Overall architecture design | Produce overall architecture and A01–A08 domain contracts | NOT_STARTED |
+| P0 | Project governance baseline | Establish governance, authority, decisions, and this plan | VERIFIED — exit criteria passed |
+| P1 | Overall architecture design | Produce overall architecture and A01–A08 domain contracts | NOT_STARTED — READY TO START |
 | P2 | Residential-landscape business and professional deepening | Define the MVP business and professional baseline | NOT_STARTED |
 | P3 | MVP product and technical design | Define experience, data, agent, workflow, and technical contracts | NOT_STARTED |
 | P4 | Engineering readiness | Complete implementation package, task breakdown, and acceptance criteria | NOT_STARTED |
@@ -68,12 +68,12 @@ Establish a consistent, minimal, authoritative governance baseline before archit
 | Task | Description | Status |
 |---|---|---|
 | P0-01 | Verify target repository, default branch, and initial state | VERIFIED |
-| P0-02 | Establish repository working rules and authority hierarchy | IN_PROGRESS |
-| P0-03 | Establish project charter and product principles | IN_PROGRESS |
-| P0-04 | Record approved decisions and distinguish open P1 questions | IN_PROGRESS |
-| P0-05 | Establish this unique overall execution plan | IN_PROGRESS |
-| P0-06 | Read back all P0 files and check consistency, completeness, and unauthorized scope | NOT_STARTED |
-| P0-07 | Record P0 completion evidence and transition P1 to ready status | NOT_STARTED |
+| P0-02 | Establish repository working rules and authority hierarchy | VERIFIED |
+| P0-03 | Establish project charter and product principles | VERIFIED |
+| P0-04 | Record approved decisions and distinguish open P1 questions | VERIFIED |
+| P0-05 | Establish this unique overall execution plan | VERIFIED |
+| P0-06 | Read back all P0 files and check consistency, completeness, and unauthorized scope | VERIFIED |
+| P0-07 | Record P0 completion evidence and transition P1 to ready status | VERIFIED |
 
 ### P0 exit criteria
 - All six deliverables exist on the intended default branch.
@@ -84,7 +84,7 @@ Establish a consistent, minimal, authoritative governance baseline before archit
 - Cross-document consistency and repository state have been checked against actual committed files.
 - P0 completion is reported with commit references and evidence.
 
-P1 must not be marked IN_PROGRESS until the P0 exit criteria are met.
+P1 exit criteria have been met for phase entry. P1 remains NOT_STARTED until its first authorized task is explicitly started.
 
 ## 5. P1 — Overall architecture design
 
@@ -204,6 +204,6 @@ Evaluate real workflow usefulness, agent collaboration reliability, professional
 
 ## 8. Current status
 
-P0 governance files are being established on the repository default branch. Repository identity and the absence of existing branches have been checked. P0 remains IN_PROGRESS until all committed files are read back and cross-checked.
+P0 governance baseline is VERIFIED. All six deliverables were committed to main and read back from the repository. Cross-document checks confirmed the nine approved decision IDs, separation of approved decisions from open P1 questions, multi-agent-native requirements, typology-profession relationships, unified management mechanisms, unique-plan authority, and the prohibition on production engineering. No production code, database, runtime, or deployment work was performed. P1 is READY TO START but remains NOT_STARTED.
 
 P1 is NOT_STARTED. Production engineering is NOT_AUTHORIZED.
