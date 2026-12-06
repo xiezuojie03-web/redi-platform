@@ -1,209 +1,231 @@
-# REDI Overall Execution Plan
+# REDI 总体执行计划
 
-- Plan ID: REDI-PLAN-001
-- Version: 1.0
-- Status: ACTIVE
-- Authority: The only overall execution plan for REDI
-- Current phase: P1 overall architecture design — READY TO START
-- Next phase: P1 overall architecture design
-- Production engineering: NOT AUTHORIZED
+- 计划编号：REDI-PLAN-001
+- 版本：1.0（中文修订）
+- 状态：执行中
+- 权威职责：REDI 唯一总体执行计划
+- 当前阶段：P1 总体架构设计——具备启动条件
+- 下一阶段：P1 总体架构设计
+- 生产工程实施：未获授权
 
-## 1. Plan purpose
+## 1. 计划目的
 
-This is the single authoritative plan for REDI phases, tasks, dependencies, gates, and execution status. No parallel overall plan may be created.
+本文件是 REDI 阶段、任务、依赖、准入关口和执行状态的唯一权威计划。不得另行建立平行总体计划。
 
-The approved sequence is:
+已批准的总体顺序为：
 
-**Overall architecture direction V1.1 → P0 governance baseline → P1 overall architecture design → subsequent business deepening and engineering preparation → separately authorized implementation.**
+**总体架构方向 V1.1 → P0 项目治理基线 → P1 总体架构设计 → 后续业务深化与工程准备 → 经单独授权后实施工程。**
 
-The V1.1 direction is incorporated into PROJECT_CHARTER.md, PRODUCT_PRINCIPLES.md, and DECISION_REGISTER.md. This plan governs its execution, not its unilateral reinterpretation.
+V1.1 总体方向已纳入项目章程、产品原则和决策登记册。本计划负责管理其执行，不得擅自重新解释或改写已批准方向。
 
-## 2. Current project baseline
+## 2. 当前项目基线
 
-### Confirmed project constraints
-- REDI is an independent real-estate development intelligence platform.
-- Multi-agent collaboration is a foundational architecture requirement.
-- Typology leads business organization; professions are defined within typologies.
-- Reusable capability components do not force identical professional systems.
-- The platform provides unified management mechanisms; typologies define their management rules.
-- Initial MVP: residential development × landscape discipline.
-- Overall architecture comprises five logical layers and eight architecture domains.
-- Architecture design precedes production engineering implementation.
+### 已确认的项目约束
 
-Authoritative sources:
-- AGENTS.md
-- 00_GOVERNANCE/PROJECT_CHARTER.md
-- 00_GOVERNANCE/PRODUCT_PRINCIPLES.md
-- 00_GOVERNANCE/DOCUMENT_AUTHORITY.md
-- 00_GOVERNANCE/DECISION_REGISTER.md
+- REDI 是独立的房地产开发智能平台。
+- 多智能体协作是基础架构要求。
+- 业态主导业务组织，专业体系在业态内部定义。
+- 能力组件可以复用，但不强制不同业态采用相同专业体系。
+- 平台提供统一管理机制，各业态定义具体管理规则。
+- 首期 MVP：住宅业态 × 景观专业。
+- 总体架构由五层逻辑架构和八大架构域组成。
+- 总体架构设计先于生产工程实施。
 
-## 3. Phase map
+权威依据：
+- `AGENTS.md`
+- `00_GOVERNANCE/PROJECT_CHARTER.md`
+- `00_GOVERNANCE/PRODUCT_PRINCIPLES.md`
+- `00_GOVERNANCE/DOCUMENT_AUTHORITY.md`
+- `00_GOVERNANCE/DECISION_REGISTER.md`
 
-| Phase | Name | Purpose | Status |
+## 3. 阶段总览
+
+| 阶段 | 名称 | 目的 | 状态 |
 |---|---|---|---|
-| P0 | Project governance baseline | Establish governance, authority, decisions, and this plan | VERIFIED — exit criteria passed |
-| P1 | Overall architecture design | Produce overall architecture and A01–A08 domain contracts | NOT_STARTED — READY TO START |
-| P2 | Residential-landscape business and professional deepening | Define the MVP business and professional baseline | NOT_STARTED |
-| P3 | MVP product and technical design | Define experience, data, agent, workflow, and technical contracts | NOT_STARTED |
-| P4 | Engineering readiness | Complete implementation package, task breakdown, and acceptance criteria | NOT_STARTED |
-| P5 | MVP implementation | Build the authorized MVP | NOT_AUTHORIZED |
-| P6 | Validation and expansion decision | Validate outcomes and decide next typology/professional expansion | NOT_STARTED |
+| P0 | 项目治理基线 | 建立治理、权威、决策和本计划 | 已核验，退出条件通过 |
+| P1 | 总体架构设计 | 形成总体架构及 A01—A08 架构合同 | 尚未启动，具备启动条件 |
+| P2 | 住宅景观业务与专业深化 | 定义 MVP 业务和专业基线 | 尚未启动 |
+| P3 | MVP 产品与技术设计 | 定义体验、数据、智能体、工作流和技术合同 | 尚未启动 |
+| P4 | 工程准入准备 | 完成实施包、任务拆分和验收条件 | 尚未启动 |
+| P5 | MVP 工程实施 | 建设获准实施的 MVP | 未获授权 |
+| P6 | 验证与扩展决策 | 验证结果并决定后续业态、专业扩展 | 尚未启动 |
 
-P5 cannot begin solely because P0–P4 documents exist. It requires explicit owner authorization and a passed engineering-readiness gate.
+不得仅因 P0—P4 文件齐备就启动 P5。P5 必须取得用户明确授权，并通过工程准入关口。
 
-## 4. P0 — Project governance baseline
+## 4. P0——项目治理基线
 
-### Objective
-Establish a consistent, minimal, authoritative governance baseline before architecture research begins.
+### 目标
 
-### Deliverables
-- AGENTS.md
-- 00_GOVERNANCE/PROJECT_CHARTER.md
-- 00_GOVERNANCE/PRODUCT_PRINCIPLES.md
-- 00_GOVERNANCE/DOCUMENT_AUTHORITY.md
-- 00_GOVERNANCE/DECISION_REGISTER.md
-- 10_EXECUTION/PLAN.md
+在架构研究开始前，建立一致、精简、权威的项目治理基线。
 
-### Tasks
-| Task | Description | Status |
+### 交付文件
+
+- `AGENTS.md`
+- `00_GOVERNANCE/PROJECT_CHARTER.md`
+- `00_GOVERNANCE/PRODUCT_PRINCIPLES.md`
+- `00_GOVERNANCE/DOCUMENT_AUTHORITY.md`
+- `00_GOVERNANCE/DECISION_REGISTER.md`
+- `10_EXECUTION/PLAN.md`
+
+### 任务及状态
+
+| 任务 | 内容 | 状态 |
 |---|---|---|
-| P0-01 | Verify target repository, default branch, and initial state | VERIFIED |
-| P0-02 | Establish repository working rules and authority hierarchy | VERIFIED |
-| P0-03 | Establish project charter and product principles | VERIFIED |
-| P0-04 | Record approved decisions and distinguish open P1 questions | VERIFIED |
-| P0-05 | Establish this unique overall execution plan | VERIFIED |
-| P0-06 | Read back all P0 files and check consistency, completeness, and unauthorized scope | VERIFIED |
-| P0-07 | Record P0 completion evidence and transition P1 to ready status | VERIFIED |
+| P0-01 | 核验目标仓库、默认分支和初始状态 | 已核验 |
+| P0-02 | 建立仓库工作规则和权威层级 | 已核验 |
+| P0-03 | 建立项目章程和产品原则 | 已核验 |
+| P0-04 | 登记已批准决策，并区分 P1 待研究事项 | 已核验 |
+| P0-05 | 建立唯一总体执行计划 | 已核验 |
+| P0-06 | 回读全部 P0 文件，检查一致性、完整性和越权范围 | 已核验 |
+| P0-07 | 登记 P0 完成证据，并将 P1 转为具备启动条件 | 已核验 |
 
-### P0 exit criteria
-- All six deliverables exist on the intended default branch.
-- The approved decisions are recorded with stable IDs and are consistent across governance documents.
-- Confirmed decisions are distinguishable from unresolved P1 research questions.
-- The plan is the only overall execution plan.
-- The plan explicitly prohibits production implementation during P1 unless separately authorized.
-- Cross-document consistency and repository state have been checked against actual committed files.
-- P0 completion is reported with commit references and evidence.
+### P0 退出条件
 
-P1 exit criteria have been met for phase entry. P1 remains NOT_STARTED until its first authorized task is explicitly started.
+- 六份交付文件均存在于目标默认分支。
+- 已批准决策均以稳定编号登记，且治理文件之间保持一致。
+- 已批准决策与尚待 P1 研究的问题能够明确区分。
+- 本文件是唯一总体执行计划。
+- 计划明确禁止 P1 阶段未经授权开展生产工程实施。
+- 已依据实际提交文件检查跨文件一致性和仓库状态。
+- P0 完成报告包含提交依据和核验结果。
 
-## 5. P1 — Overall architecture design
+P0 退出条件已经通过。P1 已具备启动条件，但在第一项任务获得明确启动授权前，仍保持“尚未启动”状态。
 
-### Objective
-Translate the approved overall architecture direction into a coherent, extensible architecture baseline and cross-domain contracts. P1 is architecture research and specification, not production implementation.
+## 5. P1——总体架构设计
 
-### Required architecture outputs
-1. Overall architecture overview and logical architecture model.
-2. A01 Product and Experience Architecture.
-3. A02 Typology Business Architecture.
-4. A03 Professional Capability Architecture.
-5. A04 Management and Workflow Architecture.
-6. A05 Multi-Agent Collaboration Architecture.
-7. A06 Knowledge and Experience Architecture.
-8. A07 Data and Technology Architecture.
-9. A08 Governance and Quality Architecture.
-10. Cross-domain relationship, interface, dependency, and traceability matrix.
-11. Architecture decision records for material technical and structural choices.
-12. P1 verification report and P1 exit recommendation.
+### 目标
 
-The architecture documentation directory and exact filenames are to be established as a bounded P1 planning task after P0, avoiding premature empty placeholders.
+将已批准的总体架构方向转化为连贯、可扩展的架构基线和跨域合同。P1 属于架构研究与规范设计，不属于生产工程实施。
 
-### Mandatory P1 research topics
+### 必须形成的架构成果
 
-#### P1-A — Overall architecture and boundaries
-- Refine the five logical layers and eight architecture domains.
-- Define responsibilities, boundaries, dependencies, and cross-domain contracts.
-- Distinguish business concepts, architecture concepts, implementation choices, and illustrative examples.
+1. 总体架构总纲与逻辑架构模型。
+2. A01 产品与体验架构。
+3. A02 业态业务架构。
+4. A03 专业能力架构。
+5. A04 管理与流程架构。
+6. A05 多智能体协作架构。
+7. A06 知识与经验架构。
+8. A07 数据与技术架构。
+9. A08 治理与质量架构。
+10. 跨架构域关系、接口、依赖和追溯矩阵。
+11. 重要技术与结构选择的架构决策记录。
+12. P1 核验报告及 P1 退出建议。
 
-#### P1-B — Typology and professional architecture
-- Define typology as the first-level business domain.
-- Define how each typology owns its business model and internal professional system.
-- Define extension contracts for typology-specific objects, stages, professional catalogs, rules, workflows, and knowledge.
-- Define reusable capability boundaries without forcing professional uniformity.
+架构文件目录和准确文件名，应在 P1 的受控计划任务中确定，避免提前创建空白占位文件。
 
-#### P1-C — Management and workflow architecture
-- Define common platform management mechanisms.
-- Define how typologies configure stages, gates, approvals, professional interfaces, and workflows.
-- Cover mixed human-agent tasks, delegation, escalation, and accountability.
+### P1 必须研究的主题
 
-#### P1-D — Multi-agent collaboration architecture (core)
-- Agent categories, logical roles, identity, capabilities, lifecycle, and boundaries.
-- Orchestration patterns and dispatch strategy; compare centralized, decentralized, and hybrid approaches.
-- Agent discovery, capability registry, selection, and routing.
-- Task, message, handoff, result, and evidence contracts.
-- Parallel execution, dependencies, long-running tasks, checkpoints, cancellation, retries, and recovery.
-- Context propagation and isolation.
-- Shared working memory, agent-local state, and governed long-term knowledge.
-- Independent verification, disagreement handling, conflict resolution, and human adjudication.
-- Model/tool selection, permission boundaries, replaceability, and versioning.
-- Observability, traceability, evaluation, cost, latency, and reliability.
+#### P1-A——总体架构与边界
 
-#### P1-E — Knowledge and context architecture
-- Separate enterprise, project, typology, profession, task, and long-term knowledge contexts.
-- Define source provenance, version, applicability, approval, and trust status.
-- Prevent unverified agent outputs from silently entering governed knowledge.
+- 深化五层逻辑架构和八大架构域。
+- 明确各层、各域的职责、边界、依赖和跨域合同。
+- 区分业务概念、架构概念、工程实现选择和示例。
 
-#### P1-F — Data and technology architecture
-- Define business objects and context contracts before physical schema decisions.
-- Evaluate Agent Runtime, persistence, eventing, tool integration, model routing, and deployment options.
-- Document trade-offs and avoid premature technology lock-in.
+#### P1-B——业态与专业架构
 
-#### P1-G — Governance and quality architecture
-- Define agent and tool authorization, human authority, audit, safety, quality evaluation, and failure handling.
-- Define evidence requirements and verification methods.
-- Establish measurable multi-agent collaboration and business-quality criteria.
+- 明确业态作为一级业务域。
+- 明确各业态如何定义自己的业务模型和内部专业体系。
+- 定义业态专属业务对象、阶段、专业目录、规则、工作流和知识的扩展合同。
+- 明确能力复用边界，避免强制统一专业体系。
 
-#### P1-H — Cross-domain integration and verification
-- Check that every cross-domain dependency has an owner and explicit contract.
-- Check that no architecture domain duplicates another domain's authority.
-- Trace each approved decision to architecture outputs and validation criteria.
-- Identify unresolved decisions and their downstream consequences.
+#### P1-C——管理与流程架构
 
-### P1 execution controls
-- P1 may create architecture documents, diagrams, comparison analyses, decision records, and technical contracts.
-- P1 may evaluate technology options but must not implement production code or alter production infrastructure.
-- Do not assume every logical agent requires an independent deployed service or model.
-- Do not select a technology solely because it is popular; assess fit, replaceability, reliability, cost, and operational complexity.
-- Do not deepen all future typologies to the same level as the MVP. Define extension contracts and deepen residential-landscape later in P2.
-- Material architecture decisions must be recorded in DECISION_REGISTER.md or linked decision records with their status made explicit.
+- 定义平台通用管理机制。
+- 定义业态如何配置阶段、关口、审批、专业接口和工作流。
+- 覆盖人工任务、智能体任务及人机混合流程中的委派、升级和责任归属。
 
-### P1 exit criteria
-- Overall architecture and all eight domain responsibilities are defined.
-- Multi-agent collaboration is designed end-to-end, including runtime lifecycle, context, handoff, verification, conflict handling, human authority, and operations.
-- Typology independence, professional subordination, reusable capability, and unified management mechanisms are supported by explicit contracts.
-- Knowledge, data, security, governance, and quality boundaries are coherent.
-- Cross-domain interfaces and dependencies are documented and checked.
-- Material unresolved questions are explicitly listed with impact and recommended next decision.
-- Architecture is reviewed for completeness, consistency, extensibility, and implementability.
-- A P1 exit report recommends whether P2 can begin.
+#### P1-D——多智能体协作架构（核心）
 
-## 6. P2–P6 overview
+- 智能体分类、逻辑角色、身份、能力、生命周期和职责边界。
+- 编排模式与调度策略；比较中心化、分布式和混合式方案。
+- 智能体发现、能力注册、选择和路由。
+- 任务、消息、交接、结果和证据合同。
+- 并行执行、依赖、长时任务、检查点、取消、重试和恢复。
+- 上下文传递与隔离。
+- 共享工作记忆、智能体局部状态和受治理长期知识。
+- 独立验证、分歧处理、冲突解决和人工裁决。
+- 模型与工具选择、权限边界、可替换性和版本管理。
+- 可观测性、可追溯性、评估、成本、延迟和可靠性。
 
-### P2 — Residential-landscape business and professional deepening
-Define the residential typology, landscape professional system, project context, design-management lifecycle, professional standards, review workflows, and cross-professional dependencies needed for the MVP.
+#### P1-E——知识与上下文架构
 
-### P3 — MVP product and technical design
-Define product journeys and interaction, agent roles and collaboration scenarios, workflow contracts, knowledge and data contracts, integration requirements, quality evaluation, and technical design.
+- 区分企业、项目、业态、专业、任务和长期知识上下文。
+- 定义来源链路、版本、适用范围、审批状态和可信状态。
+- 防止未经验证的智能体输出自动进入受治理知识。
 
-### P4 — Engineering readiness
-Produce a bounded implementation package with task dependencies, repository structure, environment requirements, security and data controls, test strategy, acceptance criteria, and deployment plan.
+#### P1-F——数据与技术架构
 
-### P5 — MVP implementation
-Starts only after explicit owner authorization. Implement only the approved scope and contracts.
+- 在确定物理数据结构之前，先定义业务对象和上下文合同。
+- 评估 Agent Runtime、持久化、事件机制、工具集成、模型路由和部署方案。
+- 记录方案权衡，避免过早锁定技术。
 
-### P6 — Validation and expansion decision
-Evaluate real workflow usefulness, agent collaboration reliability, professional output quality, human oversight, cost, and operational performance. Decide whether and how to expand.
+#### P1-G——治理与质量架构
 
-## 7. Change and status discipline
+- 定义智能体和工具授权、人工权威、安全、审计、质量评估及失败处理。
+- 定义证据要求和验证方法。
+- 建立可衡量的多智能体协作质量与业务质量标准。
 
-- This file is the only overall execution plan.
-- Update phase and task status here; do not create competing status documents.
-- A task status change must be supported by evidence.
-- A change to an approved architecture decision must follow DOCUMENT_AUTHORITY.md and be recorded in DECISION_REGISTER.md.
-- A plan edit cannot itself authorize production implementation.
-- If a task is blocked, record the exact missing input, owner decision, or dependency.
+#### P1-H——跨域整合与核验
 
-## 8. Current status
+- 检查每项跨域依赖是否有明确责任方和接口合同。
+- 检查各架构域是否存在职责重复或权威冲突。
+- 将每项已批准决策追溯到架构成果和验证标准。
+- 明确尚未解决的决策及其下游影响。
 
-P0 governance baseline is VERIFIED. All six deliverables were committed to main and read back from the repository. Cross-document checks confirmed the nine approved decision IDs, separation of approved decisions from open P1 questions, multi-agent-native requirements, typology-profession relationships, unified management mechanisms, unique-plan authority, and the prohibition on production engineering. No production code, database, runtime, or deployment work was performed. P1 is READY TO START but remains NOT_STARTED.
+### P1 执行控制
 
-P1 is NOT_STARTED. Production engineering is NOT_AUTHORIZED.
+- 可以创建架构文件、图示、方案比较、决策记录和技术合同。
+- 可以评估技术选项，但不得实施生产代码或修改生产基础设施。
+- 不得假定每个逻辑智能体都必须对应独立部署的服务或模型。
+- 不得仅因某项技术流行就选用；必须评估适配性、可替换性、可靠性、成本和运维复杂度。
+- 不得将所有未来业态都深化到与首期 MVP 相同程度；先定义扩展合同，住宅景观的业务深化放在 P2。
+- 重要架构决策必须写入本计划所引用的决策登记册或关联决策记录，并明确其状态。
+
+### P1 退出条件
+
+- 总体架构及八大架构域职责均已定义。
+- 多智能体协作形成端到端设计，覆盖运行生命周期、上下文、交接、验证、冲突处理、人工权责和运行治理。
+- 业态独立、专业从属、能力复用和统一管理机制均有明确合同支撑。
+- 知识、数据、安全、治理和质量边界连贯一致。
+- 跨域接口与依赖已记录并完成检查。
+- 重要未决问题均已明确列出，并说明影响和建议决策路径。
+- 架构已从完整性、一致性、可扩展性和可实施性方面完成审查。
+- 形成 P1 退出报告，并提出是否可以进入 P2 的建议。
+
+## 6. P2—P6 阶段概览
+
+### P2——住宅景观业务与专业深化
+
+定义住宅业态、景观专业体系、项目上下文、设计管理生命周期、专业标准、审查工作流，以及 MVP 所需的跨专业依赖。
+
+### P3——MVP 产品与技术设计
+
+定义产品旅程与交互、智能体角色和协作场景、工作流合同、知识与数据合同、集成需求、质量评估和技术设计。
+
+### P4——工程准入准备
+
+形成边界明确的实施包，包括任务依赖、仓库结构、环境要求、安全与数据控制、测试策略、验收条件和部署计划。
+
+### P5——MVP 工程实施
+
+仅在获得用户明确授权后启动。只实施已批准的范围和合同。
+
+### P6——验证与扩展决策
+
+评估真实工作流价值、智能体协作可靠性、专业输出质量、人工监督、成本和运行表现，并决定是否以及如何扩展。
+
+## 7. 变更与状态管理
+
+- 本文件是唯一总体执行计划。
+- 阶段和任务状态只在本文件更新，不另建竞争性状态文件。
+- 任务状态变化必须有证据支持。
+- 已批准架构决策的变更必须遵循文件权威规则，并同步登记。
+- 修改本计划本身不能构成生产工程实施授权。
+- 任务受阻时，应记录具体缺失输入、待裁决事项或依赖。
+
+## 8. 当前状态
+
+P0 项目治理基线已核验。六份交付文件均已提交至 main 分支并从仓库回读。跨文件检查确认：九项已批准决策均已登记；已批准决策与 P1 待研究问题明确分离；多智能体原生要求、业态与专业关系、统一管理机制、唯一计划权威以及禁止未经授权开展生产工程实施等要求均已写入治理文件。未执行生产代码、数据库、运行时或部署工作。
+
+P1 具备启动条件，但尚未启动。生产工程实施未获授权。
