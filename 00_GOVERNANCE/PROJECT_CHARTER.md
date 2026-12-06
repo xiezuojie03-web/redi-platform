@@ -1,124 +1,124 @@
-# REDI Project Charter
+# REDI 项目章程
 
-- Project: REDI — Real Estate Development Intelligence
-- Document status: P0 governance baseline
-- Version: 1.0
-- Authority: Project purpose, strategic scope, and project-level boundaries
-- Current execution phase: P0 governance baseline; P1 overall architecture design follows P0
+- 项目名称：REDI（Real Estate Development Intelligence，房地产开发智能平台）
+- 文件状态：P0 项目治理基线
+- 版本：1.0（中文修订）
+- 权威职责：规定项目使命、战略范围和项目级边界
+- 当前执行阶段：P0 治理基线已完成；后续进入 P1 总体架构设计
 
-## 1. Project vision
+## 1. 项目愿景
 
-REDI is an intelligent design-management and professional-collaboration platform for real-estate development enterprises.
+REDI 是面向房地产开发企业的智能设计管理与专业协同平台。
 
-Its purpose is not merely to add a chatbot to conventional project-management software, nor to provide isolated document or drawing review. REDI is intended to understand real-estate development business contexts, coordinate specialized knowledge and work, execute professional and management tasks through intelligent agents, support cross-disciplinary collaboration, and preserve validated organizational experience.
+REDI 不只是给传统项目管理软件增加聊天机器人，也不是孤立的文件或图纸审查工具。平台旨在理解房地产开发业务情境，组织专业知识与工作，借助智能体执行专业和管理任务，支持跨专业协作，并持续沉淀经过验证的组织经验。
 
-The platform is multi-agent-native: multi-agent collaboration is a foundational design concern from the beginning of architecture work.
+平台采用多智能体原生架构：从总体架构设计之初，就将多智能体协作作为基础要求。
 
-## 2. Product mission
+## 2. 产品使命
 
-Help real-estate development enterprises:
-- organize project conditions, typology-specific business knowledge, professional standards, enterprise rules, and expert experience;
-- improve design review, coordination, decision support, and deliverable management;
-- use agents to understand context, plan and execute bounded tasks, collaborate across disciplines, and produce traceable results;
-- convert validated project experience into governed, reusable enterprise knowledge;
-- retain accountable human authority for professional judgments and business decisions that require it.
+帮助房地产开发企业：
+- 组织项目条件、业态业务知识、专业标准、企业规则和专家经验；
+- 提升设计审查、专业协调、决策支持和成果交付管理效率；
+- 运用智能体理解情境、规划并执行有边界的任务、开展跨专业协作并形成可追溯结果；
+- 将经过验证的项目经验转化为受治理、可复用的企业知识；
+- 对需要承担责任的专业判断和业务决策保留明确、可追责的人类决策权。
 
-## 3. Target users and organizational setting
+## 3. 目标用户与组织环境
 
-The primary organizational setting is a real-estate development enterprise. Relevant users may include design-management leaders and staff, project teams, professional reviewers, cost and engineering counterparts, enterprise knowledge owners, and authorized decision-makers.
+主要应用环境为房地产开发企业。相关用户包括设计管理负责人及团队、项目团队、专业审查人员、成本与工程协同人员、企业知识管理人员和经授权的决策者。
 
-The initial product must be useful to design-management work while preserving a path toward broader professional and management collaboration.
+首期产品应切实服务设计管理工作，同时保留向更广泛专业协同和管理协同扩展的能力。
 
-## 4. Strategic architecture commitments
+## 4. 已批准的战略架构约束
 
-The following relationships are approved project-level constraints:
+以下关系属于已经批准的项目级约束：
 
-1. **Platform unity:** a common platform foundation supports multiple real-estate development typologies.
-2. **Typology-led business organization:** each typology is a first-class business domain and defines its own business model and internal professional system.
-3. **Profession subordinate to typology:** professional structures, responsibilities, standards, and workflows are defined within the relevant typology.
-4. **Reusable capabilities:** common technical and professional capability components may be reused across typologies, but reuse does not force identical business rules or professional systems.
-5. **Unified management mechanisms:** the platform provides common management mechanisms; each typology defines the rules, stages, gates, and workflow configurations through which it uses them.
-6. **Multi-agent-native architecture:** agent collaboration is designed into the platform foundation, not retrofitted after a single-agent MVP.
-7. **Human accountability:** agent execution authority does not automatically grant professional approval or business decision authority.
-8. **Extensible architecture:** new typologies, professions, workflows, knowledge packages, agents, and tools must have defined extension points and contracts.
+1. **平台统一：** 以统一平台基础支撑多个房地产开发业态。
+2. **业态主导业务组织：** 每个业态都是一级业务域，并定义自己的业务模型和内部专业体系。
+3. **专业从属于业态：** 专业组织、职责、标准和工作流在相应业态内定义。
+4. **能力组件可复用：** 通用技术能力和专业能力组件可以跨业态复用，但复用不意味着业务规则或专业体系必须相同。
+5. **管理机制统一：** 平台提供通用管理机制；各业态定义使用这些机制的规则、阶段、关口和工作流配置。
+6. **多智能体原生架构：** 从平台基础架构开始设计智能体协作，而不是先做单智能体产品再补装多智能体。
+7. **人类责任明确：** 智能体的执行权限不自动等于专业审批权或业务决策权。
+8. **架构可扩展：** 新业态、专业、工作流、知识包、智能体和工具必须具有明确的扩展位置与接入合同。
 
-## 5. Initial MVP
+## 5. 首期最小可行产品（MVP）
 
-The first MVP is **residential development (住宅业态) × landscape discipline (景观专业)**.
+首期 MVP 为**住宅业态 × 景观专业**。
 
-The MVP should validate a meaningful business loop, including:
-- residential project context and design-task context;
-- landscape professional knowledge and enterprise standards;
-- landscape design deliverable analysis and review;
-- review findings, evidence, rectification, re-review, and delivery;
-- validated expert-experience capture;
-- relevant cross-professional context, including architectural, planning, cost, and engineering constraints where they affect landscape decisions;
-- multi-agent collaboration sufficient to demonstrate coordinated work, independent verification, traceable handoffs, and human decision points.
+MVP 应验证有实际业务价值的完整闭环，包括：
+- 住宅项目上下文和设计任务上下文；
+- 景观专业知识与企业标准；
+- 景观设计成果分析与审查；
+- 审查发现、证据、整改、复核和交付；
+- 经过验证的专家经验沉淀；
+- 与景观判断相关的跨专业项目条件，包括建筑、规划、成本和工程约束；
+- 足以展示协同工作、独立复核、可追溯交接和人工决策节点的多智能体协作。
 
-The MVP is a validation scope, not the boundary of the platform architecture. Other typologies and professions are not required to be fully implemented in the first release.
+MVP 是首期验证范围，不是平台架构边界。首期不要求完整实现其他业态和专业。
 
-## 6. Scope boundaries
+## 6. 范围边界
 
-### In scope for architecture and product research
-- overall product and platform architecture;
-- typology and professional business architecture;
-- multi-agent collaboration architecture;
-- management and workflow architecture;
-- knowledge, context, and experience architecture;
-- data and technical architecture;
-- governance, security, quality, and evaluation architecture;
-- residential-landscape MVP definition and validation design.
+### 纳入架构与产品研究的范围
+- 总体产品与平台架构；
+- 业态与专业业务架构；
+- 多智能体协作架构；
+- 管理与工作流架构；
+- 知识、上下文与经验架构；
+- 数据与技术架构；
+- 治理、安全、质量和评估架构；
+- 住宅景观 MVP 定义与验证设计。
 
-### Not authorized by this charter alone
-- production application implementation;
-- production database or schema changes;
-- production Agent Runtime implementation;
-- production deployment or infrastructure changes;
-- use of real customer or project data without authorization;
-- expansion of the MVP into a complete multi-typology platform implementation.
+### 本章程本身不授权的事项
+- 生产应用实施；
+- 生产数据库或数据结构变更；
+- 生产级 Agent Runtime 实施；
+- 生产部署或基础设施变更；
+- 未经授权使用真实客户或项目数据；
+- 将 MVP 扩大为一次性实现完整多业态平台。
 
-Engineering implementation requires a later explicit authorization based on approved architecture and engineering-readiness criteria.
+工程实施必须在架构获批、满足工程准入条件并取得后续明确授权后启动。
 
-## 7. Architecture framing
+## 7. 总体架构框架
 
-The approved logical architecture has five layers:
+已确认的五层逻辑架构为：
 
-1. Human-agent collaboration and product experience.
-2. Typology and professional business domains.
-3. Multi-agent collaboration.
-4. Shared intelligent capabilities.
-5. Unified platform and governance foundation.
+1. 人机协作与产品体验层；
+2. 业态与专业业务层；
+3. 多智能体协作层；
+4. 统一智能能力层；
+5. 统一平台与治理底座。
 
-These are logical architecture layers, not a mandatory sequential runtime call chain.
+以上为逻辑分层，不是必须逐层顺序调用的运行链路。
 
-The overall architecture is organized into eight domains:
-- A01 Product and Experience Architecture
-- A02 Typology Business Architecture
-- A03 Professional Capability Architecture
-- A04 Management and Workflow Architecture
-- A05 Multi-Agent Collaboration Architecture
-- A06 Knowledge and Experience Architecture
-- A07 Data and Technology Architecture
-- A08 Governance and Quality Architecture
+总体架构由八个架构域组成：
+- A01 产品与体验架构；
+- A02 业态业务架构；
+- A03 专业能力架构；
+- A04 管理与流程架构；
+- A05 多智能体协作架构；
+- A06 知识与经验架构；
+- A07 数据与技术架构；
+- A08 治理与质量架构。
 
-A05 is a core architecture domain. It does not absorb the responsibilities of the other domains; cross-domain contracts must be defined jointly where necessary.
+A05 是核心架构域，但不接管其他架构域的职责；跨域关系应通过共同定义的接口合同衔接。
 
-## 8. Success criteria
+## 8. 项目成功标准
 
-The project should ultimately demonstrate:
-- a coherent, extensible platform architecture;
-- independent typology business definitions supported by shared platform mechanisms;
-- professional capabilities that can be reused without erasing domain differences;
-- reliable multi-agent collaboration with explicit context, handoffs, verification, conflict handling, and human authority;
-- an end-to-end residential-landscape design-management MVP with traceable evidence and outcomes;
-- validated usefulness to real design-management work;
-- a governed path for adding further typologies and professions.
+项目最终应证明：
+- 形成连贯且可扩展的平台架构；
+- 不同业态能够独立定义业务，同时使用统一平台机制；
+- 专业能力能够复用，同时保留业态差异；
+- 多智能体协作具备明确的上下文、任务交接、结果验证、冲突处理和人工权责机制；
+- 形成具有证据追溯能力的住宅景观设计管理 MVP 完整闭环；
+- 对真实设计管理工作产生经过验证的价值；
+- 具备持续接入其他业态和专业的受治理路径。
 
-## 9. Project independence and repository
+## 9. 项目独立性与仓库
 
-This project has its own repository, architecture, governance, data, and execution plan. It must not share implementation or business architecture with unrelated projects.
+本项目拥有独立的仓库、架构、治理、数据和执行计划，不得与无关项目共享实现或业务架构。
 
-Repository: https://github.com/xiezuojie03-web/redi-platform
-Default branch: main
+仓库地址：https://github.com/xiezuojie03-web/redi-platform  
+默认分支：main
 
-This public repository must not contain secrets, credentials, unauthorized customer data, confidential project drawings, or private commercial information.
+本公开仓库不得包含密钥、凭证、未经授权的客户数据、保密项目图纸或私人商业信息。
