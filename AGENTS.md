@@ -1,88 +1,88 @@
-# REDI Repository Instructions
+# REDI 仓库工作规则
 
-## 1. Project identity
+## 1. 项目身份
 
-REDI (Real Estate Development Intelligence) is an intelligent design-management platform for real-estate development enterprises. Its strategic direction is multi-agent-native: agents collaborate to understand business context, execute professional work, coordinate management workflows, verify results, and support accountable human decisions.
+REDI（Real Estate Development Intelligence，房地产开发智能平台）面向房地产开发企业，定位为以多智能体协作为核心运行模式的智能设计管理与专业协同平台。智能体共同理解业务情境、执行专业工作、协调管理流程、验证结果，并辅助需要人承担责任的决策。
 
-This repository is independent from all other projects. Do not import, share, or assume another project's code, database, business architecture, task system, or authority structure.
+本仓库属于独立项目。不得导入、共享或假定其他项目的代码、数据库、业务架构、任务体系或权威关系。
 
-## 2. Authority and source of truth
+## 2. 权威文件与事实来源
 
-1. This file defines repository-wide working rules.
-2. 00_GOVERNANCE/PROJECT_CHARTER.md defines project purpose, scope, and strategic boundaries.
-3. 00_GOVERNANCE/PRODUCT_PRINCIPLES.md defines enduring product principles.
-4. 00_GOVERNANCE/DOCUMENT_AUTHORITY.md defines document authority, conflict resolution, and change control.
-5. 00_GOVERNANCE/DECISION_REGISTER.md is the authoritative register of approved decisions and their status.
-6. 10_EXECUTION/PLAN.md is the only overall execution plan and the authoritative source for phases, tasks, dependencies, gates, and current execution status.
-7. Approved architecture documents created under the plan govern their respective architecture domains. They must not silently override higher-level approved decisions.
+1. 本文件规定仓库级工作规则。
+2. `00_GOVERNANCE/PROJECT_CHARTER.md`（项目章程）规定项目目标、范围和战略边界。
+3. `00_GOVERNANCE/PRODUCT_PRINCIPLES.md`（产品原则）规定长期有效的产品原则。
+4. `00_GOVERNANCE/DOCUMENT_AUTHORITY.md`（文件权威与变更控制）规定文件权威层级、冲突处理和变更规则。
+5. `00_GOVERNANCE/DECISION_REGISTER.md`（决策登记册）是已批准决策及其状态的权威登记处。
+6. `10_EXECUTION/PLAN.md`（总体执行计划）是唯一总体计划，也是阶段、任务、依赖、关口和当前执行状态的权威来源。
+7. 经批准的架构文件在各自职责范围内构成架构依据，不得擅自覆盖更高层级的已批准决策。
 
-When documents conflict, do not choose whichever is newest or most convenient. Follow DOCUMENT_AUTHORITY.md, record the conflict, and seek an explicit decision where required.
+文件发生冲突时，不得简单选择较新或较方便的一份。应依据文件权威规则记录冲突，并在需要时请求明确裁决。
 
-## 3. Current phase and execution boundary
+## 3. 当前阶段与执行边界
 
-The initial authorized work is:
-- establish the P0 governance baseline;
-- record already-confirmed architecture decisions;
-- use the unique PLAN.md to manage P1 overall architecture design.
+当前授权工作为：
+- 建立 P0 项目治理基线；
+- 登记此前已经确认的架构决策；
+- 使用唯一总体计划管理 P1 总体架构设计。
 
-P1 is not authorized to become implementation work. Until a later explicit authorization and an approved engineering-readiness gate:
-- do not build production application code;
-- do not create or modify production database schemas;
-- do not configure production authentication, authorization, or tenant isolation;
-- do not deploy services or change infrastructure;
-- do not implement live Agent Runtime, production tools, or external integrations;
-- do not treat prototypes or illustrative examples as approved production contracts.
+P1 属于架构研究与规范设计，不等于工程实施。在获得后续明确授权并通过工程准入关口之前：
+- 不得开发生产应用代码；
+- 不得创建或修改生产数据库结构；
+- 不得配置生产身份认证、授权或租户隔离；
+- 不得部署服务或修改生产基础设施；
+- 不得实施生产级 Agent Runtime、生产工具或外部系统集成；
+- 不得把原型或示例当作已批准的生产合同。
 
-Architecture research, diagrams, interface contracts, evaluation plans, and documented technical options are permitted within the active plan.
+在当前计划范围内，可以开展架构研究、绘图、接口合同设计、评估方案和技术选项比较。
 
-## 4. Multi-agent-native requirements
+## 4. 多智能体原生要求
 
-Treat multi-agent collaboration as a foundational architecture concern, not a future add-on. Architecture work must consider agent identity and capability, orchestration, discovery and dispatch, communication and handoff, shared context and memory, parallelism and dependencies, result verification, conflict handling, human approval, observability, failure recovery, cost, and replaceability.
+多智能体协作是基础架构要求，不是未来附加功能。架构工作必须考虑智能体身份与能力、编排、发现与调度、通信与交接、共享上下文与记忆、并行执行与依赖、结果验证、冲突处理、人工审批、可观测性、失败恢复、成本和可替换性。
 
-Do not equate a logical agent role with a separately deployed model or service. Prefer the smallest reliable collaboration topology that satisfies the business task. A deterministic tool or workflow step need not be promoted into an agent.
+不得把一个逻辑智能体角色等同于一个独立部署的模型或服务。应以满足业务任务所需的最小可靠协作拓扑为原则。确定性工具或工作流节点不必被包装成智能体。
 
-Agents may assist with analysis and execution, but execution capability does not itself confer business approval authority or professional accountability.
+智能体可以辅助分析和执行，但执行能力本身不赋予其业务审批权或专业责任。
 
-## 5. Business and domain boundaries
+## 5. 业务与领域边界
 
-- The platform provides common foundations and reusable capabilities.
-- Business domains are organized by real-estate development typology (业态).
-- Each typology owns its business model, internal professional system, typology-specific management rules, workflows, and domain knowledge.
-- Professional systems are subordinate to their typology; professional capability components may be reused across typologies without forcing identical professional rules or workflows.
-- Management mechanisms are platform-wide horizontal capabilities; each typology defines the rules and configuration through which it uses them.
-- The first MVP scope is residential development (住宅业态) × landscape discipline (景观专业). This scope must not hard-code the platform as residential-landscape-only.
+- 平台提供统一基础能力和可复用能力组件。
+- 业务组织以房地产开发业态为一级边界。
+- 每个业态定义自己的业务模型、内部专业体系、业态管理规则、工作流和领域知识。
+- 专业体系从属于相应业态；专业能力组件可以跨业态复用，但不得因此强制统一不同业态的专业规则或工作流。
+- 管理机制是平台级横向能力；各业态定义使用这些机制的具体规则和配置。
+- 首期 MVP 范围为住宅业态 × 景观专业，不得将平台架构固化为仅适用于住宅景观。
 
-## 6. Working method
+## 6. 工作方法
 
-- Read the applicable authority documents and the relevant plan task before making changes.
-- Work only on the active task and its explicit dependencies. Do not broaden scope without approval.
-- Prefer a small number of complete, authoritative documents over duplicated notes, parallel plans, or empty placeholder files.
-- Do not create a second overall plan, shadow status document, or competing decision register.
-- Distinguish confirmed facts, approved decisions, proposals, assumptions, open questions, and unverified claims.
-- Cite evidence and record sources for material architectural claims.
-- Do not claim tests, browser checks, deployments, or runtime behavior that were not actually performed.
-- Update the unique PLAN.md and DECISION_REGISTER.md when authorized work changes task status or an approved decision.
-- Keep secrets, credentials, private customer information, and unauthorized project materials out of this public repository.
+- 修改前阅读适用的权威文件和计划中的相关任务。
+- 仅处理当前任务及其明确依赖；未经批准不得扩大范围。
+- 优先建立少量完整、权威的文件，避免重复记录、平行计划和空白占位文件。
+- 不得创建第二份总体计划、影子状态文件或竞争性的决策登记册。
+- 明确区分已确认事实、已批准决策、建议、假设、待解决问题和未经核实的说法。
+- 重要架构判断应记录证据和来源。
+- 不得声称执行了实际上未执行的测试、浏览器检查、部署或运行验证。
+- 经授权的任务状态或已批准决策发生变化时，应同步更新唯一总体计划和决策登记册。
+- 不得将密钥、凭证、客户隐私信息或未经授权的项目资料提交到公开仓库。
 
-## 7. Change discipline
+## 7. 变更纪律
 
-Before changing an approved baseline:
-1. identify the exact document and decision affected;
-2. explain the reason and downstream impact;
-3. identify affected architecture domains and plan tasks;
-4. obtain the required approval under DOCUMENT_AUTHORITY.md;
-5. update the authoritative document and decision record coherently.
+修改已批准基线之前，必须：
+1. 明确受影响的文件和决策；
+2. 说明变更原因及下游影响；
+3. 识别受影响的架构域和计划任务；
+4. 按文件权威规则取得所需批准；
+5. 协调更新权威文件和决策记录。
 
-Never silently reinterpret an approved decision. Never mark a gate passed without checking its stated evidence.
+不得悄然重新解释已批准决策。未核查规定证据，不得将关口标记为通过。
 
-## 8. Completion reporting
+## 8. 完成报告
 
-Every completed task report must state:
-- result and status;
-- exact repository paths changed;
-- commit SHA or other verifiable repository reference;
-- checks actually performed and their outcomes;
-- unresolved issues or holds;
-- next authorized task.
+每项任务完成报告必须说明：
+- 结果与状态；
+- 实际修改的仓库路径；
+- 提交 SHA 或其他可核验的仓库依据；
+- 实际执行的检查及结果；
+- 尚未解决的问题或阻塞项；
+- 下一项已获授权的任务。
 
-A task is not complete merely because files were written.
+仅仅写入文件，不代表任务已经完成。
