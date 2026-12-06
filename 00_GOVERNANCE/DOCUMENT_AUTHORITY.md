@@ -1,101 +1,94 @@
-# REDI Document Authority and Change Control
+# REDI 文件权威与变更控制
 
-- Document status: P0 governance baseline
-- Version: 1.0
-- Authority: Document roles, precedence, conflict handling, and baseline changes
+- 文件状态：P0 项目治理基线
+- 版本：1.0（中文修订）
+- 权威职责：规定文件角色、优先级、冲突处理和基线变更规则
 
-## 1. Purpose
+## 1. 目的
 
-This document establishes one unambiguous source of truth for project governance, decisions, execution planning, architecture, engineering contracts, and verification evidence. It prevents parallel plans, duplicated authority, and silent changes to approved baselines.
+建立项目治理、决策、执行计划、架构、工程合同和验证证据的唯一事实来源，防止出现平行计划、重复权威和对已批准基线的隐性修改。
 
-## 2. Document classes and authority
+## 2. 文件类别与权威
 
-| Class | Authoritative location | Responsibility |
+| 文件类别 | 权威位置 | 职责 |
 |---|---|---|
-| Repository rules | AGENTS.md | Repository-wide working rules and execution boundaries |
-| Project charter | 00_GOVERNANCE/PROJECT_CHARTER.md | Mission, scope, strategic commitments, project boundaries |
-| Product principles | 00_GOVERNANCE/PRODUCT_PRINCIPLES.md | Enduring product principles |
-| Document authority | 00_GOVERNANCE/DOCUMENT_AUTHORITY.md | Document hierarchy and change control |
-| Decision register | 00_GOVERNANCE/DECISION_REGISTER.md | Approved decisions, status, rationale, impact |
-| Overall plan | 10_EXECUTION/PLAN.md | The only overall execution plan and current phase/task status |
-| Architecture baseline | Approved architecture documents under the architecture documentation area defined by PLAN.md | Architecture domain definitions and cross-domain contracts |
-| Engineering contracts | Explicitly designated engineering specifications produced under an approved plan task | Implementable technical requirements and interfaces |
-| Implementation | Source code and configuration in the repository | Actual system behavior, subject to approved contracts |
-| Verification evidence | Task-specific reports, tests, and recorded evidence | What was actually checked and its result |
+| 仓库规则 | `AGENTS.md` | 仓库级工作规则和执行边界 |
+| 项目章程 | `00_GOVERNANCE/PROJECT_CHARTER.md` | 项目使命、范围、战略承诺和边界 |
+| 产品原则 | `00_GOVERNANCE/PRODUCT_PRINCIPLES.md` | 长期有效的产品原则 |
+| 文件权威规则 | `00_GOVERNANCE/DOCUMENT_AUTHORITY.md` | 文件层级、冲突处理和变更控制 |
+| 决策登记册 | `00_GOVERNANCE/DECISION_REGISTER.md` | 已批准决策、状态、理由和影响 |
+| 总体执行计划 | `10_EXECUTION/PLAN.md` | 唯一总体计划及当前阶段、任务状态 |
+| 架构基线 | 经批准的架构文件 | 各架构域的职责、边界和合同 |
+| 工程合同 | 经批准的工程设计与实施文件 | 工程实现要求、接口、约束和验收条件 |
+| 验证证据 | 经核验的测试、审计和验收记录 | 证明实际实现是否满足批准基线 |
 
-A document's existence does not automatically make it authoritative. Its status and authority must be explicitly identified.
+## 3. 权威优先级
 
-## 3. Precedence and conflict resolution
+发生冲突时，按以下规则处理：
 
-Apply the following order according to subject matter:
+1. 用户明确作出的最新正式裁决，高于此前同级批准内容；裁决应按要求回写权威文件。
+2. 项目章程和产品原则规定项目级长期约束，不得被下级文件悄然修改。
+3. 决策登记册记录正式批准的具体决策及其当前状态。
+4. 总体执行计划管理阶段、任务、依赖、准入准出和执行状态，不得自行改变项目级决策。
+5. 架构文件在其获批的架构域内具有权威性，不得越权改变项目级决策。
+6. 工程合同必须落实获批架构，不得用实现便利性反向改写架构。
+7. 实际验证证据用于判断实现结果，不得以计划、设计或自我声明替代实际证据。
 
-1. Explicit owner decisions recorded in DECISION_REGISTER.md govern approved project decisions.
-2. PROJECT_CHARTER.md governs project mission, scope, and strategic boundaries.
-3. PRODUCT_PRINCIPLES.md governs enduring product principles.
-4. This document governs document authority and change control.
-5. PLAN.md governs execution order, task authorization, dependencies, and gates; it cannot silently revise strategic or architecture decisions.
-6. Approved architecture documents govern their assigned architecture domains and must conform to higher-level decisions.
-7. Engineering contracts govern implementation details within approved architecture.
-8. Code and runtime behavior show what is implemented, not what was approved or intended.
-9. Reports and working notes provide evidence or proposals but do not independently override an approved baseline.
+如同级文件冲突，先记录冲突和影响，再依据其上级权威或提交用户裁决，不得自行猜测。
 
-If two sources conflict, identify the exact statements, classify the conflict, assess impact, and record a decision request. Do not resolve material conflicts by silently preferring a newer timestamp, implementation convenience, or an agent's interpretation.
+## 4. 决策状态
 
-## 4. Status vocabulary
+决策登记册至少区分：
+- **已批准并生效：** 当前必须遵守；
+- **待研究：** 尚未形成正式决策，不得当作已批准约束；
+- **已替代：** 被后续正式决策取代，保留历史记录；
+- **已撤销：** 经正式裁决不再适用，保留原因和影响。
 
-Use explicit status labels:
-- PROPOSED: a suggestion awaiting decision.
-- CONFIRMED: explicitly approved by the owner.
-- BASELINED: incorporated into the authoritative project document set.
-- IN_PROGRESS: authorized work is underway.
-- VERIFIED: checked against stated evidence and criteria.
-- ACCEPTED: formally accepted by the authorized decision-maker.
-- SUPERSEDED: replaced by a later approved baseline; retain its history.
-- HOLD: blocked pending a named decision, input, or condition.
-- NOT_STARTED: no execution has begun.
+研究建议、技术比较和示例不自动成为正式决策。
 
-Do not use VERIFIED or ACCEPTED as synonyms for merely written or self-reported.
+## 5. 文件变更要求
 
-## 5. Decision change control
+修改权威文件前，应明确：
+- 变更原因和目标；
+- 涉及的现有决策；
+- 受影响的文件、架构域和计划任务；
+- 对接口、实施、验证和历史记录的影响；
+- 所需的用户批准或授权。
 
-For any proposed change to a confirmed or baselined decision:
-1. identify the decision ID and current wording;
-2. explain the reason and supporting evidence;
-3. identify affected charter, principles, architecture domains, contracts, and plan tasks;
-4. assess compatibility and migration impact;
-5. obtain explicit owner approval where the change affects an approved baseline;
-6. update DECISION_REGISTER.md and all affected authoritative documents coherently;
-7. mark replaced decisions SUPERSEDED and preserve their history.
+修改后应同步更新所有受影响的引用、决策记录和唯一总体计划。不得保留相互矛盾的旧权威文件。
 
-A discussion, suggestion, or assistant response alone does not change a decision's status.
+## 6. 版本与历史
 
-## 6. Plan authority
+- 每份正式文件应标明版本、状态、职责和必要的变更记录。
+- Git 提交历史用于追踪文件变化，不替代文件正文中的决策状态。
+- 被替代的决策和文件应保留可追溯历史，不得伪装成从未存在。
+- 不得通过复制文件建立第二份权威版本。
 
-There must be exactly one overall execution plan: 10_EXECUTION/PLAN.md.
+## 7. 计划与任务状态
 
-Subtasks may have bounded task specifications or reports where justified, but they must not create competing overall schedules, duplicate phase status, or independent sources of truth. PLAN.md links to or identifies task artifacts and records their authoritative status.
+只有 `10_EXECUTION/PLAN.md` 可以作为总体阶段和任务状态的权威来源。专项报告可以记录自身任务的结果，但不得另行维护全项目进度或改变总体计划。
 
-Only tasks authorized by PLAN.md and the relevant owner decision may be executed.
+任务状态必须由规定证据支持。尚未执行的检查应明确标记为未执行，不得写成通过。
 
-## 7. Architecture and engineering separation
+## 8. 架构与工程边界
 
-Architecture documents define business concepts, responsibilities, constraints, domain boundaries, and contracts. Engineering specifications translate approved architecture into implementable requirements. Source code implements those requirements.
+架构设计阶段可以比较方案、定义逻辑模型和接口合同，但不能因此自动授权生产代码、数据库、Agent Runtime、基础设施或部署变更。
 
-Do not use code-first implementation choices to silently redefine business or architecture decisions. Do not treat illustrative diagrams, pseudo-code, or technology examples as approved implementation requirements unless explicitly designated as such.
+工程实施必须具备：
+- 已批准的架构基线；
+- 明确的工程范围和实施合同；
+- 数据、安全、权限和运行边界；
+- 测试、验收和回退要求；
+- 用户明确授权及计划中的工程准入状态。
 
-## 8. Evidence and verification
+## 9. 语言与术语规则
 
-Every material claim of completion or compliance must identify the evidence used. Distinguish:
-- document review;
-- repository inspection;
-- static analysis;
-- automated tests;
-- manual product review;
-- browser or runtime verification;
-- deployment verification.
+中文为 REDI 项目正式文件的默认语言。正式治理、架构、计划、决策和验收文件均应使用中文撰写。
 
-Never claim a verification method was performed when it was not. Record unavailable verification capabilities as limitations rather than silently waiving the requirement.
+REDI、Agent、Agent Runtime、MVP、API、数据库产品名、协议名、代码标识符和必要的行业专有术语可以保留英文；首次出现时应尽可能给出中文解释。不得以整段英文正文代替中文说明。
 
-## 9. Public repository protection
+为兼容开发工具，`AGENTS.md` 等具有工具约定用途的固定文件名可以保留；其正文仍必须使用中文。
 
-Do not commit secrets, credentials, personal data, confidential customer information, unauthorized project drawings, or commercially sensitive materials. Use synthetic or explicitly authorized examples in public documentation and tests.
+## 10. 争议与升级
+
+当执行者无法判断文件权威、决策状态、证据充分性或变更影响时，应暂停相关变更，列明具体冲突、影响和可选处理建议，提交用户裁决。不得通过继续施工掩盖治理问题。
