@@ -1,115 +1,107 @@
-# REDI Decision Register
+# REDI 决策登记册
 
-- Document status: P0 governance baseline
-- Version: 1.0
-- Authority: Authoritative register of approved project decisions
-- Update rule: Any approved decision change must be recorded here and reflected in affected authoritative documents.
+- 文件状态：P0 项目治理基线
+- 版本：1.0（中文修订）
+- 权威职责：登记已批准决策、决策状态、理由、影响及待研究事项
+- 登记原则：已批准决策不得在后续阶段无依据地重新讨论或悄然改变
 
-## 1. Decision status rules
+## 1. 已批准决策
 
-- CONFIRMED: explicitly approved by the owner in project discussion.
-- BASELINED: incorporated into the repository's authoritative baseline documents.
-- PROPOSED: awaiting owner decision.
-- SUPERSEDED: replaced by a later approved decision; historical record retained.
+### REDI-D-001——项目独立性
 
-A decision is not reopened merely because a later task or agent has not read this register. Reopening requires new evidence, a material change in constraints, or explicit owner direction.
+- 状态：已批准并生效
+- 决策：REDI 是独立项目，拥有独立的代码仓库、业务架构、数据、治理和执行计划。
+- 理由：确保产品定位、业务模型和工程演进不受其他项目的结构性约束。
+- 影响：不得共享或直接移植其他项目的代码、数据库、业务架构、任务体系或权威结构。
 
-## 2. Approved decisions
+### REDI-D-002——业态主导、专业从属
 
-### REDI-D-001 — Independent project and repository
+- 状态：已批准并生效
+- 决策：房地产开发业态是一级业务组织。每个业态定义自己的业务模型和内部专业体系；专业体系从属于相应业态。
+- 理由：不同业态在业务条件、专业构成、工作流程和管理要求方面存在实质差异。
+- 影响：不得将业态与专业强行建模为两条完全平行且适用于所有业务的统一轴线。架构必须允许各业态独立定义专业结构。
 
-- Status: BASELINED
-- Decision: REDI is an independent project with its own repository, governance, architecture, data, and execution plan. It must not share code, databases, business architecture, or task systems with unrelated projects.
-- Rationale: Preserve clear ownership, business boundaries, and independent evolution.
-- Impact: All architecture and implementation work must remain within REDI's own project boundaries.
+### REDI-D-003——能力复用但不强制专业统一
 
-### REDI-D-002 — Typology-led business organization
+- 状态：已批准并生效
+- 决策：通用技术能力和专业能力组件可以跨业态复用，但不得因此强制统一不同业态的专业目录、职责、标准或工作流。
+- 理由：同时保障平台效率和业态独立性。
+- 影响：必须将可复用能力合同与业态专属专业定义分别设计。
 
-- Status: BASELINED
-- Decision: Real-estate development typology (业态) is the first-level business organization. Each typology defines its own business model and internal professional system. Professions are subordinate to the relevant typology.
-- Rationale: Different typologies have materially different business conditions, professional structures, workflows, and management requirements.
-- Impact: Do not model typology and profession as two forced, parallel universal axes. The architecture must allow each typology to define its own professional structure.
+### REDI-D-004——统一管理机制、业态定义管理规则
 
-### REDI-D-003 — Reusable capabilities without forced professional uniformity
+- 状态：已批准并生效
+- 决策：平台提供通用横向管理机制；各业态定义使用这些机制的阶段、关口、规则、专业接口和工作流配置。
+- 理由：避免重复建设管理基础设施，同时保留真实业务差异。
+- 影响：管理与流程架构必须区分平台通用机制和业态专属规则。
 
-- Status: BASELINED
-- Decision: Common technical and professional capability components may be reused across typologies, but this reuse must not force identical professional catalogs, responsibilities, standards, or workflows.
-- Rationale: Preserve both platform efficiency and typology independence.
-- Impact: Define reusable capability contracts separately from typology-specific professional definitions.
+### REDI-D-005——多智能体原生架构
 
-### REDI-D-004 — Unified management mechanisms with typology-defined rules
+- 状态：已批准并生效
+- 决策：多智能体协作从 REDI 总体架构设计之初即为基础架构要求，不是单智能体产品完成后的附加功能。
+- 理由：REDI 的目标价值依赖智能体理解业务情境、协调专业工作、执行有边界的任务、验证结果、处理冲突并辅助人工决策。
+- 影响：A05 为多智能体协作架构域；其他所有架构域都必须明确与多智能体运行的关系。P1 必须研究编排、发现与调度、通信与交接、上下文与记忆、并行与依赖、验证、冲突处理、人工审批、可观测性、失败恢复、成本和可替换性。
+- 约束：多智能体原生不等于追求智能体数量最大化。逻辑角色可根据证据和业务需要由一个或多个智能体、确定性工具或工作流节点实现。
 
-- Status: BASELINED
-- Decision: The platform provides common horizontal management mechanisms; each typology defines the stages, gates, rules, professional interfaces, and workflow configurations through which it uses those mechanisms.
-- Rationale: Avoid duplicated management infrastructure without flattening real business differences.
-- Impact: Management and workflow architecture must distinguish common platform mechanisms from typology-specific rules.
+### REDI-D-006——五层逻辑架构
 
-### REDI-D-005 — Multi-agent-native architecture
+- 状态：已批准并生效
+- 决策：REDI 总体逻辑架构由五层组成：（1）人机协作与产品体验层；（2）业态与专业业务层；（3）多智能体协作层；（4）统一智能能力层；（5）统一平台与治理底座。
+- 理由：明确用户体验、业务、多智能体协作、智能能力和平台基础之间的关系。
+- 影响：P1 必须进一步定义各层职责、接口、依赖和跨层交互。
+- 约束：五层属于逻辑分层，不是必须逐层顺序调用的运行链路。
 
-- Status: BASELINED
-- Decision: Multi-agent collaboration is a foundational architecture requirement from the beginning of REDI architecture design, not a later feature added to a single-agent product.
-- Rationale: REDI's intended value depends on agents understanding business context, coordinating professional work, executing bounded tasks, verifying results, resolving conflicts, and supporting human decisions.
-- Impact: A05 is the Multi-Agent Collaboration Architecture domain. All other architecture domains must define their relationship to multi-agent operation. P1 must address orchestration, discovery and dispatch, communication and handoff, context and memory, parallelism and dependencies, verification, conflict handling, human approval, observability, failure recovery, cost, and replaceability.
-- Constraint: Multi-agent-native does not mean maximizing agent count. Logical roles may be implemented by one agent, multiple agents, deterministic tools, or workflow steps according to evidence and business need.
+### REDI-D-007——八大架构域
 
-### REDI-D-006 — Five-layer logical architecture
+- 状态：已批准并生效
+- 决策：总体架构由八个架构域组成：A01 产品与体验；A02 业态业务；A03 专业能力；A04 管理与流程；A05 多智能体协作；A06 知识与经验；A07 数据与技术；A08 治理与质量。
+- 理由：为主要架构问题划定清晰职责，同时保留跨域合同。
+- 影响：P1 必须定义各域职责、边界、输入、输出、依赖、扩展点和验证标准。
+- 约束：A05 是核心架构域，但不接管 A01—A04、A06—A08 的职责。
 
-- Status: BASELINED
-- Decision: REDI's overall logical architecture comprises: (1) human-agent collaboration and product experience; (2) typology and professional business domains; (3) multi-agent collaboration; (4) shared intelligent capabilities; and (5) unified platform and governance foundation.
-- Rationale: Make the relationship between user experience, business, agent collaboration, intelligence, and platform foundations explicit.
-- Impact: P1 must refine responsibilities, interfaces, dependencies, and cross-layer interaction.
-- Constraint: These are logical layers, not a mandatory sequential runtime call chain.
+### REDI-D-008——首期 MVP 范围
 
-### REDI-D-007 — Eight architecture domains
+- 状态：已批准并生效
+- 决策：首期 MVP 聚焦住宅业态 × 景观专业。
+- 理由：通过边界明确、符合实际经验的专业场景，验证平台和多智能体协作。
+- 影响：首期业务与专业深化优先围绕住宅景观设计管理展开，同时总体架构必须保留向其他业态和专业扩展的能力。
+- 约束：首期必须考虑相关跨专业项目上下文，但不要求将其他所有专业建设成完整工作流。
 
-- Status: BASELINED
-- Decision: Overall architecture is organized into A01 Product and Experience; A02 Typology Business; A03 Professional Capability; A04 Management and Workflow; A05 Multi-Agent Collaboration; A06 Knowledge and Experience; A07 Data and Technology; A08 Governance and Quality.
-- Rationale: Provide clear ownership for the major architecture concerns while preserving cross-domain contracts.
-- Impact: P1 must define each domain's responsibility, boundary, inputs, outputs, dependencies, extension points, and verification criteria.
-- Constraint: A05 is a core domain but does not absorb the responsibilities of A01–A04 and A06–A08.
+### REDI-D-009——先完成架构，再授权工程实施
 
-### REDI-D-008 — Initial MVP scope
+- 状态：已批准并生效
+- 决策：先建立 P0 治理基线，再完成 P1 总体架构设计，之后才考虑授权生产工程实施。
+- 理由：避免业务和架构假设尚不完整时，过早固化代码和基础设施选择。
+- 影响：P0 和 P1 由唯一总体计划管理。生产工程实施仍需后续明确决策和工程准入关口。
+- 约束：仅完成 P0 或 P1 文件，不构成生产工程实施授权。
 
-- Status: BASELINED
-- Decision: The first MVP focuses on residential development (住宅业态) × landscape discipline (景观专业).
-- Rationale: Use a bounded, experience-grounded professional scenario to validate the platform and multi-agent collaboration.
-- Impact: Initial business and professional deepening prioritizes residential-landscape design management, while overall architecture preserves extension to other typologies and professions.
-- Constraint: The first MVP must consider relevant cross-professional project context but is not required to implement every other profession as a full workflow.
+## 2. 待研究事项——尚未形成决策
 
-### REDI-D-009 — Architecture before implementation
+以下事项是 P1 必须研究的问题，不得当作已经批准的方案：
 
-- Status: BASELINED
-- Decision: Establish the P0 governance baseline, then complete P1 overall architecture design, before authorizing production engineering implementation.
-- Rationale: Prevent premature code and infrastructure decisions from hardening incomplete business and architecture assumptions.
-- Impact: P0 and P1 are governed by the unique PLAN.md. Production implementation remains unauthorized until a later explicit decision and engineering-readiness gate.
+- 采用中心化、分布式还是混合式智能体编排，以及不同任务适用的条件。
+- 智能体注册、发现、能力描述、选择和生命周期管理方式。
+- 智能体之间的任务、消息、交接和结果合同。
+- 长时任务、并行执行、依赖、取消、重试、检查点和恢复机制。
+- 企业、项目、业态、专业和任务上下文的隔离、传递与同步。
+- 共享工作记忆、智能体局部状态和受治理长期知识之间的边界。
+- 独立验证、证据要求、分歧分类、冲突升级和人工裁决机制。
+- 模型选择、模型路由、工具权限以及智能体和工具的可替换性。
+- 运行可观测性、质量评估、延迟、成本和可靠性控制。
+- 技术栈、运行框架、持久化方式、事件机制和系统集成方案。
 
-## 3. Open architecture questions — not yet decisions
+这些问题必须基于证据开展架构分析；凡影响长期项目约束的事项，均应形成明确的决策记录。
 
-The following are mandatory P1 research questions. They must not be treated as already decided:
+## 3. 决策历史
 
-- Whether orchestration should be centralized, decentralized, or hybrid, and under what task conditions.
-- Agent registration, discovery, capability description, selection, and lifecycle model.
-- Agent-to-agent task, message, handoff, and result contracts.
-- Long-running tasks, parallel execution, dependencies, cancellation, retries, checkpointing, and recovery.
-- Separation and synchronization of enterprise, project, typology, profession, and task context.
-- Shared working memory versus agent-local state versus governed long-term knowledge.
-- Independent verification, evidence requirements, disagreement classification, conflict escalation, and human adjudication.
-- Model selection, model routing, tool permissions, and agent/tool replaceability.
-- Runtime observability, quality evaluation, latency, cost, and reliability controls.
-- Technology stack, runtime framework, persistence approach, eventing, and integration choices.
-
-These questions require evidence-based architecture analysis and explicit decision records where they affect lasting project constraints.
-
-## 4. Decision history
-
-| Decision ID | Current status | Change history |
+| 决策编号 | 当前状态 | 变更历史 |
 |---|---|---|
-| REDI-D-001 | BASELINED | Initial P0 baseline |
-| REDI-D-002 | BASELINED | Initial P0 baseline |
-| REDI-D-003 | BASELINED | Initial P0 baseline |
-| REDI-D-004 | BASELINED | Initial P0 baseline |
-| REDI-D-005 | BASELINED | Multi-agent-native requirement incorporated before P0 |
-| REDI-D-006 | BASELINED | Five-layer architecture incorporated before P0 |
-| REDI-D-007 | BASELINED | Eight architecture domains incorporated before P0 |
-| REDI-D-008 | BASELINED | Residential-landscape MVP confirmed |
-| REDI-D-009 | BASELINED | P0 → P1 → separately authorized engineering sequence confirmed |
+| REDI-D-001 | 已批准并生效 | P0 初始基线 |
+| REDI-D-002 | 已批准并生效 | P0 初始基线 |
+| REDI-D-003 | 已批准并生效 | P0 初始基线 |
+| REDI-D-004 | 已批准并生效 | P0 初始基线 |
+| REDI-D-005 | 已批准并生效 | P0 前纳入多智能体原生要求 |
+| REDI-D-006 | 已批准并生效 | P0 前确认五层逻辑架构 |
+| REDI-D-007 | 已批准并生效 | P0 前确认八大架构域 |
+| REDI-D-008 | 已批准并生效 | 确认住宅景观 MVP |
+| REDI-D-009 | 已批准并生效 | 确认 P0 → P1 → 单独授权工程实施的顺序 |
