@@ -1,9 +1,9 @@
 # REDI｜RDA-06｜软件工程与运行架构
 
-- 版本：1.0（统一设计架构重构，2026-12-23）
+- 版本：1.1（2026-12-23）
 - 权威职责：软件实现服务五层与八域的职责分离，技术方案不因写入架构即获工程授权。此处承接 A07 物理承载与 A08 控制目标，业务制度仍由 RDA-03。
-- 状态：结构基线已获重构授权；源 P1 逻辑基线沿用既有独立复核结论，P2 候选设计、样本及未验证内容不因归位而获批；任务状态以 [PLAN](../tasks/PLAN.md) 为准。
-- 上位依据：[治理章程](RDA-00_项目治理与权威章程.md)、[决策登记册](../decisions/DECISION_REGISTER.md)；旧版追溯见 [重构前 main](https://github.com/xiezuojie03-web/redi-platform/tree/098d72f9ea710a1ad3aefd42b66200716ae2beed)。
+- 状态：现行设计基线；已批准的逻辑约束有效，明确标记的候选设计、样本及未验证内容不得当作已批准方案或已验证结果。
+- 上位依据：[治理章程](RDA-00_项目治理与权威章程.md)；各设计对象按唯一责任文件引用。
 
 ## 1. 软件总体架构
 
@@ -35,7 +35,7 @@
 
 在缺少真实负载、客户部署约束和团队运维能力证据的情况下，建议把**模块化单体作为首期应用架构候选**，并为文件解析、长时 Agent 执行和异步任务预留独立后台执行边界。关系型事务数据、对象内容存储、检索索引和事件/任务机制按实际需求逐步引入。
 
-这是一项架构建议，不是已批准的最终技术决策。P3 应通过真实任务负载、并发、数据量、可靠性、成本和运维能力验证；若出现明确的独立扩展或隔离需求，再拆分服务。不得为追求多智能体原生而直接采用全微服务或复杂事件总线。
+这是一项架构建议，不是已批准的最终技术决策。详细技术设计应通过真实任务负载、并发、数据量、可靠性、成本和运维能力验证；若出现明确的独立扩展或隔离需求，再拆分服务。不得为追求多智能体原生而直接采用全微服务或复杂事件总线。
 
 ### 治理总体模型与责任结构
 
@@ -124,13 +124,13 @@
 | J06 复核及交付 | 工作流收取回复，工具辅助对版，专业确认、业务接受和质量审查分别处理 | 记录问题、整改工作项、确切成果版、资格、意见、审批和发布回执。版本变化重验，外发结果不明先查证 | X04、X06、X08、X14—X16、X19、X20 |
 | J07 监控、干预与接管 | 按事件识别影响，委派受控任务，回报异常。流程负责业务处置，Agent 协作负责执行恢复 | 保存触发依据、计划及执行版本、已完成步骤、副作用、待补范围。恢复前重验版本与权限 | X07—X09、X12—X15、X18、X20 |
 
-**拿 Q17 验证能否追到底。** 甲项目及住宅定义版本关联景观任务和阶段，任务引用 L2 原件、B2 条件和当时适用标准。Q17 引用该任务、位置、原始证据和复核要求。整改工作项引用 Q17，回复引用 L3 及变化位置。复核记录引用 L2、L3 和当时核实的条件。业务决定、审批和交付各自绑定确切版本与主体。若后来 B3 生效，新增影响记录，保留旧链。若原件已无权访问，仅在许可内显示受限状态，不能用历史预览绕过授权。
+**问题 Q17 的跨层追溯验证。** 沿用 RDA-02 §4 的示例约定：Q17 是一条跨版问题，L2—L4 为景观连续版次，B1—B3 为建筑条件版次，均为虚构情境代号。 甲项目及住宅定义版本关联景观任务和阶段，任务引用 L2 原件、B2 条件和当时适用标准。Q17 引用该任务、位置、原始证据和复核要求。整改工作项引用 Q17，回复引用 L3 及变化位置。复核记录引用 L2、L3 和当时核实的条件。业务决定、审批和交付各自绑定确切版本与主体。若后来 B3 生效，新增影响记录，保留旧链。若原件已无权访问，仅在许可内显示受限状态，不能用历史预览绕过授权。
 
 职责核对依据：RDA-03 业务及管理责任、RDA-04 专业能力和协作、RDA-05 知识与数据、RDA-06 系统治理。
 
 #### 不能提前许诺的能力
 
-以下是 P3 在隔离环境中应用授权样本验证的问题，均未试验。优先处理会让用户看错图、漏掉责任、错误外发或误以为已完成的风险。按格式、场景和风险分别报告，阈值需结合业务后果确定。
+以下问题须在隔离环境中应用授权样本验证，均未试验。优先处理会让用户看错图、漏掉责任、错误外发或误以为已完成的风险。按格式、场景和风险分别报告，阈值需结合业务后果确定。
 
 | 风险与受影响动作 | 后续验证方法和证据 | 未达到要求时怎么继续工作 |
 |---|---|---|
@@ -145,7 +145,7 @@
 
 #### 从能显示到能负责，中间隔着什么
 
-[从属技术证据矩阵](../tasks/P2/P2-00_市场技术证据矩阵.md)逐项列出市场产品、公开来源、限制、开发与授权成本、失败替代及验证方法。以下判断只说明市场支撑度，不代表 REDI 已实现。A级可在指定条件下采用，B级需行业组合，C级须专项试验，D级不作承诺。
+本文件下列技术证据矩阵逐项列出市场产品、公开来源、限制、开发与授权成本、失败替代及验证方法。以下判断只说明市场支撑度，不代表 REDI 已实现。A级可在指定条件下采用，B级需行业组合，C级须专项试验，D级不作承诺。
 
 | 层次 | 在 Q17 实际能得到什么 | 不足时退到哪里 |
 |---|---|---|
@@ -187,13 +187,13 @@ flowchart TD
 
 | 逻辑层 | 复核到的支撑与接口 | 尚需补的内容 |
 |---|---|---|
-| 人机协作与产品体验 | RDA-02 用户体验。按职责到同一对象，X01、02、13—16、18、20 传意图、证据与控制 | P2 观察首屏和交接，P3 验误解与恢复 |
-| 业态与专业业务 | RDA-03 定项目和接受，RDA-04 定证据及专业判断，RDA-03 管分派、退回和审批过程。X03—06 区分问题、工作项与决定 | P2-01—03 取集团授权、条件、正式事项及专业样本 |
-| 多智能体协作 | RDA-04 组织委托、上下文、核验与恢复。X07—09、18 只报告执行，不能自行放行 | P2-05 核并发与交接，P3 验中断和取消 |
-| 统一智能能力 | A03 规定专业能力边界，RDA-05 管来源、适用与经验，A05 调用，A07 承载，A08 约束。X10、11、17 传依据 | P2-03/04 补规则及知识样本，P3 比解析、算法、模型和人工路径 |
-| 统一平台与治理底座 | RDA-06 管外部适配、RDA-05 管版本，RDA-06 管资格、撤权和责任。X12—16、19、20 承载证据、治理、质量和回溯 | P3 明确具体字段、对账策略、权限传播、压力与费用 |
+| 人机协作与产品体验 | RDA-02 用户体验。按职责到同一对象，X01、02、13—16、18、20 传意图、证据与控制 | 业务样本观察首屏和交接，交互验证误解与恢复 |
+| 业态与专业业务 | RDA-03 定项目和接受，RDA-04 定证据及专业判断，RDA-03 管分派、退回和审批过程。X03—06 区分问题、工作项与决定 | 从实际业务材料取得集团授权、条件、正式事项及专业样本 |
+| 多智能体协作 | RDA-04 组织委托、上下文、核验与恢复。X07—09、18 只报告执行，不能自行放行 | 协作样本核并发与交接，技术试验验证中断和取消 |
+| 统一智能能力 | A03 规定专业能力边界，RDA-05 管来源、适用与经验，A05 调用，A07 承载，A08 约束。X10、11、17 传依据 | 补充规则及知识样本，技术试验比较解析、算法、模型和人工路径 |
+| 统一平台与治理底座 | RDA-06 管外部适配、RDA-05 管版本，RDA-06 管资格、撤权和责任。X12—16、19、20 承载证据、治理、质量和回溯 | 详细设计明确具体字段、对账策略、权限传播、压力与费用 |
 
-**逻辑支撑结论。** 原 P2-00 与 P1 的文档复核确认组织视角、审批分域、工作接续与人工降级已有逻辑支撑，未发现必须增设架构域或改写接口的缺口。外部系统不接管 A04 流程、A08 资格或 A02/A03 决定语义。位置精度、授权传播及幂等恢复按 P3 实验。具体组织及制度不得脱离真实样本。
+**逻辑支撑边界。** 组织视角、审批分域、工作接续与人工降级由现有五层、八域及 X01—X20 合同支撑。外部系统不接管 A04 流程、A08 资格或 A02/A03 决定语义。位置精度、授权传播及幂等恢复尚须隔离技术实验验证。具体组织及制度不得脱离真实样本。
 
 ### 接口、事件与集成架构
 
@@ -353,7 +353,7 @@ REDI 应评估混合检索组合，而不是将向量检索视为唯一知识入
 
 #### 检索技术选项评估
 
-后续 P3 应使用有代表性的住宅景观资料和问题集比较关键词/全文检索、向量语义检索、结构化过滤与全文/向量混合、必要时的知识关系/图查询，以及文档版面与多模态内容检索。
+详细技术验证应使用有代表性的住宅景观资料和问题集比较关键词/全文检索、向量语义检索、结构化过滤与全文/向量混合、必要时的知识关系/图查询，以及文档版面与多模态内容检索。
 
 评价覆盖召回、精确、适用性、引用定位准确性、权限过滤正确性、延迟、成本、索引更新时效和可维护性。没有真实样例和评测集时，不应宣称某一检索方案已经最优。
 
@@ -518,7 +518,7 @@ REDI 应分别评价业务价值、专业质量、证据质量、任务执行质
 
 指标可包括任务目标达成率、专业缺陷率、关键错误率、证据定位准确率、适用性判断准确率、权限拒绝正确率、越权事件数、人工推翻率、返工率、任务完成时间、恢复成功率、服务可用性、单位任务成本和用户采纳情况。
 
-指标口径、样本量、基线、阈值、统计周期和责任人必须明确。RDA-06 不虚构统一数值阈值；应在 P2/P3 基于风险、业务样例和试点基线确定。
+指标口径、样本量、基线、阈值、统计周期和责任人必须明确。RDA-06 不虚构统一数值阈值；应基于风险、业务样例和试点基线确定。
 
 #### 质量门槛与发布控制
 
@@ -536,7 +536,7 @@ REDI 应分别评价业务价值、专业质量、证据质量、任务执行质
 | 文件解析和数据处理 | A07 提供技术质量；专业正确性由 A03 等判断 | A08 | A07 | 原件、解析器版本、置信/质量信息、抽检与人工复核 | 解析处理责任与专业使用责任分开 |
 | 正式成果发布 | A02/A03 定义业务/专业验收含义 | A04 承载关口；A08 校验授权/审计 | A07 | 成果确切版本、证据、检查、风险、审批和发布记录 | 有权业务/专业/发布责任主体 |
 
-硬性失败项（如越权操作、关键证据缺失、未经授权审批、关键专业输入版本不明）不得由其他质量维度高分抵消。具体阈值和缺陷等级需在 P2/P3 根据真实任务和风险确定。
+硬性失败项（如越权操作、关键证据缺失、未经授权审批、关键专业输入版本不明）不得由其他质量维度高分抵消。具体阈值和缺陷等级需根据真实任务和风险确定。
 
 ### 风险管理与安全事件响应
 
@@ -590,7 +590,7 @@ REDI 应分别评价业务价值、专业质量、证据质量、任务执行质
 
 #### 服务等级与责任
 
-服务等级目标、支持时间、恢复目标、维护窗口和第三方依赖承诺，应结合客户合同、实际部署和商业模式确定。不能在 P1 阶段承诺尚未验证的可用性、响应时间或恢复指标。
+服务等级目标、支持时间、恢复目标、维护窗口和第三方依赖承诺，应结合客户合同、实际部署和商业模式确定。不能承诺尚未验证的可用性、响应时间或恢复指标。
 
 ### 可靠性、成本和可观测性属于产品质量
 
@@ -623,20 +623,20 @@ REDI 应分别评价业务价值、专业质量、证据质量、任务执行质
 
 以下详细设计与真实场景验证仍待后续任务完成：
 
-1. 核心对象精确字段、聚合边界、主外键和数据库范式，需要 P2/P3 基于真实业务场景和数据量细化。
+1. 核心对象精确字段、聚合边界、主外键和数据库范式，需要 基于真实业务场景和数据量细化。
 2. 企业/项目/任务范围的授权模型、数据分级、脱敏、保留和删除策略，由 RDA-06/A08 确定。
 3. 数据库、对象存储、全文检索、向量检索、图关系和缓存产品选型，需通过技术验证和成本评估后确定。
 4. Agent Runtime 的执行持久化、消息协议、队列、检查点和恢复实现，与 RDA-04 联合细化。
-5. 事件传递、事务外盒、幂等键、去重和补偿的具体实现，待 P3 结合运行框架与业务风险设计。
+5. 事件传递、事务外盒、幂等键、去重和补偿的具体实现，须结合运行框架与业务风险设计。
 6. 文件解析/OCR/版面分析/CAD/BIM 处理技术的覆盖率、准确率和质量阈值，需使用真实合法资料建立评测集。
 7. 关键词、语义、混合和关系检索的组合策略，需基于真实问题集进行检索质量、延迟和成本评估。
 8. 外部企业系统清单、接口可用性、数据权威字段和同步频率，需在目标客户调研中确认。
 9. 部署区域、云服务、客户私有化或混合部署要求，需由目标客户约束和商业模式决定。
-10. RTO/RPO、容量、并发、延迟、可用性和成本目标，需在 P3 依据业务等级和试点规模制定。
-11. API 版本策略、数据迁移、兼容性和历史数据归档规则，需与 P2/P3 生命周期设计共同确认。
+10. RTO/RPO、容量、并发、延迟、可用性和成本目标，需依据业务等级和试点规模制定。
+11. API 版本策略、数据迁移、兼容性和历史数据归档规则，需与 业务与数据生命周期设计共同确认。
 12. 具体技术供应商、框架和采购决策不在 RDA-05/06 直接冻结；如后续需要形成长期约束，应通过正式架构决策流程提交。
 
-若研究发现需要改变 REDI-D-001 至 REDI-D-011、五层逻辑架构或八大架构域职责，必须先提交正式影响分析并取得裁决，不得在本文件中悄然修改。
+如需改变已批准产品及治理约束、五层逻辑架构或八大架构域职责，必须先提交正式影响分析并取得裁决，不得在本文件中悄然修改。
 
 ### 关键治理风险与控制方向
 
@@ -655,68 +655,68 @@ REDI 应分别评价业务价值、专业质量、证据质量、任务执行质
 | 质量单一总分掩盖硬伤 | 严重问题被平均分抵消 | 分维度评价与不可接受缺陷门槛 |
 | 成本无归因 | 预算失控且无法优化 | 按企业/项目/任务/模型/工具归集 |
 | 第三方处理边界不清 | 数据泄露或合同风险 | 供应商评估、数据处理约束和退出机制 |
-| 生产控制未经验证 | 架构要求无法真正执行 | P3 控制验证、P4 准入和独立检查 |
+| 生产控制未经验证 | 架构要求无法真正执行 | 隔离控制验证、工程准入和独立检查 |
 
 ### 待研究问题与后续协同
 
 以下详细治理控制和阈值尚待后续验证：
 
 1. 企业组织、岗位、专业资格和审批矩阵，需要目标企业制度及业务调研确定。
-2. 具体身份协议、RBAC/ABAC/ReBAC 组合、策略引擎和委托授权实现，需要 P3 技术评估。
+2. 具体身份协议、RBAC/ABAC/ReBAC 组合、策略引擎和委托授权实现，需要 技术评估。
 3. 数据分类分级目录、隐私影响评估、保留期限、删除规则和跨境处理要求，需要适用法域、合同和客户数据治理要求确认。
 4. 风险分级矩阵、风险接受权限和例外审批时限，需要企业风险偏好与业务影响分析确定。
-5. 住宅景观各类任务的专业质量门槛、缺陷严重度和人工复核比例，需要 A03/P2 及真实专业样本确定。
-6. Agent/模型/工具安全测试方法、提示注入测试集和红队范围，需要 P3/P4 建立。
+5. 住宅景观各类任务的专业质量门槛、缺陷严重度和人工复核比例，需要 A03 专业质量合同及真实专业样本确定。
+6. Agent/模型/工具安全测试方法、提示注入测试集和红队范围，需要 在技术验证及工程准入前建立。
 7. 评测数据集、基准样例、指标阈值、统计周期和独立评审安排，需要任务样本与专家参与确定。
 8. 审计记录的具体字段、不可篡改机制、访问控制和保存周期，需要与 A07 技术方案和客户合同共同确定。
 9. 安全事件响应分级、联系人、通报时限和客户通知流程，需要企业运营制度与适用法规确定。
-10. SLA/SLO、RTO/RPO、预算阈值和单位任务成本目标，需要 P3 负载评估及商业模式确定。
+10. SLA/SLO、RTO/RPO、预算阈值和单位任务成本目标，需要 负载评估及商业模式确定。
 11. 外部模型、工具和云供应商的数据处理、留存、训练使用、区域部署和退出条件，需要采购/合同评估。
 12. 治理控制的自动化覆盖范围、人工抽检比例和独立审计频率，需要试点数据和风险评估确定。
 
-若研究发现需要改变 REDI-D-001 至 REDI-D-009、五层逻辑架构或八大架构域职责，必须提交正式影响分析并取得裁决，不得在本文件中悄然改变。
+如需改变已批准产品及治理约束、五层逻辑架构或八大架构域职责，必须先提交正式影响分析并取得裁决，不得在本文件中悄然修改。
 
 ### 市场技术研究证据｜企业管理与人机协作（编号仅对应市场证据）
 
 | 编号 · 需求和分级 | 公开市场证据及边界 | REDI 需解决 · 难度及成本 | 失败替代与后续验证 |
 |---|---|---|---|
-| TECH-E01 A 身份代理、用户组及行级访问 | [Keycloak 身份代理与组](https://www.keycloak.org/docs/21.0.2/server_admin/index.html)、[PostgreSQL 行策略](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)能限制普通访问，覆盖不到所有外部文件 | 映射组织与主体，排除特权绕行。中，身份运维 | 无权拒绝，管理员核身份。P3 正反账号查同表 |
-| TECH-E02 B 多企业、多组织、多项目及兼岗 | [组与角色](https://www.keycloak.org/docs/21.0.2/server_admin/index.html)、[检索过滤](https://learn.microsoft.com/en-us/AZURE/search/vector-search-filters)、[行策略](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)各管一段 | 按企业、项目、用途、资格、时效裁剪，连带预览、索引和服务主体。高，接目录与审计 | 缩至核准项目。P2-01 核分工，P3 交换企业同名项目、兼职与离职后重放旧链接 |
-| TECH-E03 A 人工任务、条件与并行分支、定时提醒 | [Flowable 网关](https://www.flowable.com/open-source/docs/bpmn/ch07b-BPMN-Constructs)、[Camunda 人工任务](https://docs.camunda.io/docs/components/modeler/bpmn/user-tasks/)及[计时事件](https://docs.camunda.io/docs/components/modeler/bpmn/timer-events/)有对应构件 | 选择其一验证，不混接多套引擎。中，运维和版本许可 | 负责人用清单交接。P3 回放会签、分支与逾期升级 |
-| TECH-E04 B 整改、退回、通知、附条件及业务放行 | [任务分派](https://docs.camunda.io/docs/components/modeler/bpmn/user-tasks/)和[决策表](https://docs.camunda.io/docs/components/modeler/dmn/decision-table-rule/)能执行给定条件，不能定义企业责任 | 组织退回环、各状态、代理与催办合并。中，制度适配 | 人工逐项核销。P2-01/02 取制度与实例，P3 测超期不通过、节点结束未批准 |
-| TECH-E05 B 跨系统发起与对账 | [飞书原生审批](https://open.feishu.cn/document/server-docs/approval-v4/instance/overview-approval-instance)可建、撤、查，[事件](https://open.feishu.cn/document/ukTMukTMukTM/uIDO24iM4YjLygjN/event/common-event/approval-instance-event)与[详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/approval-v4/instance/get)可配合。只证明该产品所述接口 | 身份、附件版本、审批轮次、撤回、事件补偿。高，客户开放范围与接口维护 | 主文 6.3 人工核单。P3 回放重复、断联、错包和撤回，核是否重复发起 |
-| TECH-E06 A 指定文件版本与历史行回查 | [S3 指定版本读取](https://docs.aws.amazon.com/AmazonS3/latest/userguide/RetrievingObjectVersions.html)和[SQL Server 时态表](https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal-tables?view=sql-server-ver15)各有历史机制 | 两者是不同技术示例。保持原件与业务审批的独立关联。中，旧版保留和备份 | 查核准归档件。P3 恢复同名文件和历史记录，确认不落到最新件 |
-| TECH-E07 B 业务状态持久化、证据与审计 | [系统时态历史](https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal-tables?view=sql-server-ver15)能找过去值，无法单凭更新时间断言生效时间 | 关联事件、前后值、操作主体、原因、源时间与生效时间。高，存储和审计 | 暂停争议转换，凭原决定复核。P3 回放迟到、补录和授权失效 |
-| TECH-E08 A 大文件分片与续传 | [阿里云 OSS](https://help.aliyun.com/zh/oss/user-guide/resumable-upload)支持记录进度续传，不恢复图纸解析 | 锁定上传会话与原件身份。中，流量与临时分片 | 原件分包核目录。P3 中断重进并比完整性，换文件不得沿用进度 |
-| TECH-E09 B 文件变化触发与持续监测 | [OSS 事件通知](https://help.aliyun.com/zh/oss/user-guide/real-time-processing-file-changes-oss-event-notifications)可发文件变动，[定时事件](https://docs.camunda.io/docs/components/modeler/bpmn/timer-events/)可安排补核 | 技术事件转为已确认业务版，处理漏报、重复与升级。中，队列及轮询 | 亮明监测空窗，定期人工查目录。P3 注入乱序和失联，核补报 |
-| TECH-I01 B 多人委托、拆解并行与工具调用 | [LangSmith 子任务](https://docs.langchain.com/langsmith/python/managed-agents-subagents)可并发且有上下文继承差异，[百炼工具调用](https://help.aliyun.com/zh/model-studio/qwen-function-calling)由应用实际执行 | 共享只读结果须重验权，分离个人与项目，校验每次工具参数和写权。高，重复推理与托管费 | 固定流程分派或人工接手。P2-05 定任务，P3 测同图异权和相反指令 |
-| TECH-I02 B 长任务、暂停恢复、取消接管 | [LangGraph 持久化](https://docs.langchain.com/oss/python/langgraph/persistence)、[中断重放](https://docs.langchain.com/oss/javascript/langgraph/interrupts)与[Agent Server 取消修复记录](https://docs.langchain.com/langsmith/agent-server-changelog)。后者不能保证第三方动作可撤销 | 分段检查点、恢复重验、取消回执、已发动作对账。高，持久存储与重试 | 停止新动作，人工查已发件。P3 在发出前后分别断开、取消和恢复，核重复副作用 |
-| TECH-I03 B 独立验证、分歧汇集与模型替换 | [LangSmith 评估集](https://docs.langchain.com/langsmith/evaluation-types)支持离线比较，[EMNLP 生成检索研究](https://aclanthology.org/2023.findings-emnlp.467/)区分引用是否完整及支持主张 | 用独立原件、确定性复算和专业人盲核。统一输入输出，切换模型重跑。高，标注、评测和推理 | 展示分歧交人，不按票数决定。P3 比错误、拒答、耗时、单位费用与人工纠错 |
-| TECH-I04 D 无监督专业裁判 | [并行协作](https://docs.langchain.com/langsmith/python/managed-agents-subagents)只提供执行方式，[评估](https://docs.langchain.com/langsmith/evaluation-types)也不能授予资格 | 不纳入承诺。风险高，代签另受人类责任硬约束，即使技术进步也不授权 | 保留具名决定。P3 验证即使模型一致也不能越过人工关口 |
+| TECH-E01 A 身份代理、用户组及行级访问 | [Keycloak 身份代理与组](https://www.keycloak.org/docs/21.0.2/server_admin/index.html)、[PostgreSQL 行策略](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)能限制普通访问，覆盖不到所有外部文件 | 映射组织与主体，排除特权绕行。中，身份运维 | 无权拒绝，管理员核身份。试验：正反账号查同表 |
+| TECH-E02 B 多企业、多组织、多项目及兼岗 | [组与角色](https://www.keycloak.org/docs/21.0.2/server_admin/index.html)、[检索过滤](https://learn.microsoft.com/en-us/AZURE/search/vector-search-filters)、[行策略](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)各管一段 | 按企业、项目、用途、资格、时效裁剪，连带预览、索引和服务主体。高，接目录与审计 | 缩至核准项目。业务样本：核分工，试验：交换企业同名项目、兼职与离职后重放旧链接 |
+| TECH-E03 A 人工任务、条件与并行分支、定时提醒 | [Flowable 网关](https://www.flowable.com/open-source/docs/bpmn/ch07b-BPMN-Constructs)、[Camunda 人工任务](https://docs.camunda.io/docs/components/modeler/bpmn/user-tasks/)及[计时事件](https://docs.camunda.io/docs/components/modeler/bpmn/timer-events/)有对应构件 | 选择其一验证，不混接多套引擎。中，运维和版本许可 | 负责人用清单交接。试验：回放会签、分支与逾期升级 |
+| TECH-E04 B 整改、退回、通知、附条件及业务放行 | [任务分派](https://docs.camunda.io/docs/components/modeler/bpmn/user-tasks/)和[决策表](https://docs.camunda.io/docs/components/modeler/dmn/decision-table-rule/)能执行给定条件，不能定义企业责任 | 组织退回环、各状态、代理与催办合并。中，制度适配 | 人工逐项核销。业务样本：取制度与实例，试验：测超期不通过、节点结束未批准 |
+| TECH-E05 B 跨系统发起与对账 | [飞书原生审批](https://open.feishu.cn/document/server-docs/approval-v4/instance/overview-approval-instance)可建、撤、查，[事件](https://open.feishu.cn/document/ukTMukTMukTM/uIDO24iM4YjLygjN/event/common-event/approval-instance-event)与[详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/approval-v4/instance/get)可配合。只证明该产品所述接口 | 身份、附件版本、审批轮次、撤回、事件补偿。高，客户开放范围与接口维护 | 按 RDA-03 §8 的跨系统对账规则人工核单。试验：回放重复、断联、错包和撤回，核是否重复发起 |
+| TECH-E06 A 指定文件版本与历史行回查 | [S3 指定版本读取](https://docs.aws.amazon.com/AmazonS3/latest/userguide/RetrievingObjectVersions.html)和[SQL Server 时态表](https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal-tables?view=sql-server-ver15)各有历史机制 | 两者是不同技术示例。保持原件与业务审批的独立关联。中，旧版保留和备份 | 查核准归档件。试验：恢复同名文件和历史记录，确认不落到最新件 |
+| TECH-E07 B 业务状态持久化、证据与审计 | [系统时态历史](https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal-tables?view=sql-server-ver15)能找过去值，无法单凭更新时间断言生效时间 | 关联事件、前后值、操作主体、原因、源时间与生效时间。高，存储和审计 | 暂停争议转换，凭原决定复核。试验：回放迟到、补录和授权失效 |
+| TECH-E08 A 大文件分片与续传 | [阿里云 OSS](https://help.aliyun.com/zh/oss/user-guide/resumable-upload)支持记录进度续传，不恢复图纸解析 | 锁定上传会话与原件身份。中，流量与临时分片 | 原件分包核目录。试验：中断重进并比完整性，换文件不得沿用进度 |
+| TECH-E09 B 文件变化触发与持续监测 | [OSS 事件通知](https://help.aliyun.com/zh/oss/user-guide/real-time-processing-file-changes-oss-event-notifications)可发文件变动，[定时事件](https://docs.camunda.io/docs/components/modeler/bpmn/timer-events/)可安排补核 | 技术事件转为已确认业务版，处理漏报、重复与升级。中，队列及轮询 | 亮明监测空窗，定期人工查目录。试验：注入乱序和失联，核补报 |
+| TECH-I01 B 多人委托、拆解并行与工具调用 | [LangSmith 子任务](https://docs.langchain.com/langsmith/python/managed-agents-subagents)可并发且有上下文继承差异，[百炼工具调用](https://help.aliyun.com/zh/model-studio/qwen-function-calling)由应用实际执行 | 共享只读结果须重验权，分离个人与项目，校验每次工具参数和写权。高，重复推理与托管费 | 固定流程分派或人工接手。业务样本：定任务，试验：测同图异权和相反指令 |
+| TECH-I02 B 长任务、暂停恢复、取消接管 | [LangGraph 持久化](https://docs.langchain.com/oss/python/langgraph/persistence)、[中断重放](https://docs.langchain.com/oss/javascript/langgraph/interrupts)与[Agent Server 取消修复记录](https://docs.langchain.com/langsmith/agent-server-changelog)。后者不能保证第三方动作可撤销 | 分段检查点、恢复重验、取消回执、已发动作对账。高，持久存储与重试 | 停止新动作，人工查已发件。试验：在发出前后分别断开、取消和恢复，核重复副作用 |
+| TECH-I03 B 独立验证、分歧汇集与模型替换 | [LangSmith 评估集](https://docs.langchain.com/langsmith/evaluation-types)支持离线比较，[EMNLP 生成检索研究](https://aclanthology.org/2023.findings-emnlp.467/)区分引用是否完整及支持主张 | 用独立原件、确定性复算和专业人盲核。统一输入输出，切换模型重跑。高，标注、评测和推理 | 展示分歧交人，不按票数决定。试验：比错误、拒答、耗时、单位费用与人工纠错 |
+| TECH-I04 D 无监督专业裁判 | [并行协作](https://docs.langchain.com/langsmith/python/managed-agents-subagents)只提供执行方式，[评估](https://docs.langchain.com/langsmith/evaluation-types)也不能授予资格 | 不纳入承诺。风险高，代签另受人类责任硬约束，即使技术进步也不授权 | 保留具名决定。试验：验证即使模型一致也不能越过人工关口 |
 
 ### 市场技术研究证据｜制度、知识与图纸输入（编号仅对应市场证据）
 
 | 编号 · 需求和分级 | 公开市场证据及边界 | REDI 需解决 · 难度及成本 | 失败替代与后续验证 |
 |---|---|---|---|
-| TECH-K01 B 制度分节、复杂表格与原文定位 | [PaddleX PP-StructureV3](https://paddlepaddle.github.io/PaddleX/3.8/pipeline_usage/tutorials/ocr_pipelines/PP-StructureV3.html)提供版面、表格与阅读顺序识别，跨页例外条款仍可能断开 | 页区、表头、脚注和条文版本关联。中，算力及校对 | 核原页后手录。P2-04 取跨页表样本，P3 逐格核及反查原文 |
-| TECH-K02 A 指定资料集的关键词、向量混合检索 | [Azure AI Search 混合排序](https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking)和[过滤](https://learn.microsoft.com/en-us/AZURE/search/vector-search-filters)支撑候选召回 | 分类、索引粒度与先验范围限制。中，索引及托管 | 按目录原文查找。P3 用近义词、同号异版与禁见项测试 |
-| TECH-K03 B 项目适用、例外、冲突与历史追溯 | [规则表](https://docs.camunda.io/docs/components/modeler/dmn/decision-table-rule/)能匹配已给条件，[时态表](https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal-tables?view=sql-server-ver15)保留历史，[检索研究](https://aclanthology.org/2023.findings-emnlp.467/)说明需核实引用 | 管理适用对象、地区、阶段、有效期、授权例外与冲突责任。高，持续维护 | 并列原文，标准责任人裁明。P2-01/04 查换版实例，P3 测在途项目及历史回放 |
-| TECH-K04 B 历史问题归类、案例复用与经验审定 | [混合检索](https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking)、[人工任务](https://docs.camunda.io/docs/components/modeler/bpmn/user-tasks/)可找相似项、交人审 | 按问题身份去多轮回复，保留根因、反例、可见域与撤销。中，脱敏及复审 | 专业人编目。P3 用同症异因、同因异名及撤回案例测错并、漏并和越权 |
-| TECH-F01 A 指定格式在线浏览与人工批注 | [PDF.js](https://github.com/mozilla/pdf.js/)渲染 PDF，[Autodesk APS](https://aps.autodesk.com/en/docs/model-derivative/v2/overview)转换到浏览器视图，[BIMFACE](https://bimface.com/developer-guide/878)支持矢量图或模型批注 | 分别保存原件版、页区、视图和批注人。中，转码与平台授权 | 原软件打开后人工记页。P3 验重进定位、字体与图层显隐 |
-| TECH-F02 A 合适授权下的 DWG/DXF 文件读写 | [Autodesk RealDWG](https://aps.autodesk.com/developer/overview/realdwg-api)、[发行方部署限制](https://www.techsoft3d.com/oem/realdwg/)只作桌面能力参照 | 客户桌面导出与服务端适配分开评估。高，商业授权 | 取已核对的 PDF、DXF 与目录。P3 比外参缺失、自定义对象和字体替换 |
-| TECH-F03 A 规范 DXF 块、属性与尺寸字段 | [ezdxf INSERT](https://ezdxf.readthedocs.io/en/stable/blocks/insert.html)有块引用及属性，[DIMENSION](https://ezdxf.readthedocs.io/en/stable/dxfentities/dimension.html)允许覆盖文字、实测字段可能缺失 | 读插入点、缩放、旋转并分列显示值与几何值。中，格式回归 | 在 CAD 复量。P3 测嵌套块、单位变化、改写尺寸 |
-| TECH-F04 B DWG 多图框、图号目录与类型 | [BIMFACE 图纸说明](https://doc.bimface.com/docs/model-viewer/v1/developers-guide/drawing-introduction.html)有标准图框拆分、图层、图元和视口标识，[更新日志](https://doc.bimface.com/developer-updates)提及多行图名 | 合并目录与图签，层名和标题辅助分类，非标准布局另核。中，转换与模板维护 | 人指定页、图号和类别。P3 用多框、重号、改号及跨布局样本查错配 |
-| TECH-F05 A 数字 PDF 基本字符和线段 | [pdfplumber](https://github.com/jsvine/pdfplumber/blob/stable/README.md)列出字符、线及矩形对象，不含 CAD 原语义 | 保留页面坐标和裁切旋转。低，解析与缓存 | 转曲、栅格内容转人工或 OCR。P3 混合页逐区核对 |
-| TECH-F06 C 扫描图标高、引线、图例与表格还原 | [版面识别](https://paddlepaddle.github.io/PaddleX/3.8/pipeline_usage/tutorials/ocr_pipelines/PP-StructureV3.html)和[千问视觉模型说明](https://help.aliyun.com/zh/model-studio/qwen3-vl-plus)提供候选，不能证明数值与引线归属 | 分区识别，关联单位、符号、对象与原图。高，图像推理和校核 | 放大原图双核，模糊则求补件。P3 测负号、小数点、倾斜、密集线及手改 |
-| TECH-F07 A 符合约定的 IFC 几何和属性读取 | [IfcOpenShell 几何遍历](https://docs.ifcopenshell.org/ifcopenshell/geometry_iterator.html)、[属性读取](https://docs.ifcopenshell.org/ifcopenshell-python/code_examples.html)，不代表专有 BIM 原文件等价导出 | 留构件标识、单位和坐标变换。中，内存与格式兼容 | 回原模型核验。P3 检查缺属性、链接模型和重导后身份 |
-| TECH-F08 B 按预定义要求验模型交付 | [buildingSMART IDS](https://www.buildingsmart.org/Standards/Bsi-Standards/Information-Delivery-Specification-Ids/)配[IfcTester](https://docs.ifcopenshell.org/ifctester.html)能验 IFC 信息要求 | 转写获准要求，限定对象与版本。中，规则编制 | 人核提交表。P3 测缺属性、例外及错误分类，不能外推到空间品质 |
-| TECH-F09 A 人工比版与支持范围内的图元差异 | [Autodesk Docs 并排与叠加](https://help.autodesk.com/cloudhelp/ENU/Docs-Files/files/files-view/files-viewer-additional-tools/Compare_Files.html)、[BIMFACE 差异图元](https://bimface.com/developer-guide/869)、[AutoCAD 比较限制](https://help.autodesk.com/cloudhelp/2025/ENU/AutoCAD-Core/files/GUID-3D918CC7-4FB7-4951-8F04-C2434DFD04A2.htm)各有边界 | 用户选对图与版本，标出未覆盖项。中，云转换、对比和数据许可 | 人工并看原版。P3 对照已知增删改与不支持对象 |
-| TECH-F10 C 自动跨图、跨专业定位与跨版配准 | [BCF 议题视点](https://github.com/buildingSMART/BCF-API)能传已知位置，[ICCV FloorPlanCAD](https://openaccess.thecvf.com/content/ICCV2021/papers/Fan_FloorPlanCAD_A_Large-Scale_CAD_Drawing_Dataset_for_Panoptic_Symbol_Spotting_ICCV_2021_paper.pdf#page=1)研究建筑平面符号识别 | 解读索引和节点，核坐标、比例、裁切、拆并图与重编号。高，标注及几何研发 | 人工配对并降至图页。P3 留出不同院样本核错页、漏链、偏移 |
-| TECH-F11 B 原件、派生件和大图处理恢复 | [指定版读取](https://docs.aws.amazon.com/AmazonS3/latest/userguide/RetrievingObjectVersions.html)、[上传续传](https://help.aliyun.com/zh/oss/user-guide/resumable-upload)、[任务进度](https://docs.langchain.com/oss/python/langgraph/persistence)分别可用 | 原件→转换版→区域→识别结果逐版留来源、参数、校正与缺页。高，缓存及补算 | 核目录后按页接续。P3 中断转码、撤权、换解析器，核旧证据可追溯性 |
+| TECH-K01 B 制度分节、复杂表格与原文定位 | [PaddleX PP-StructureV3](https://paddlepaddle.github.io/PaddleX/3.8/pipeline_usage/tutorials/ocr_pipelines/PP-StructureV3.html)提供版面、表格与阅读顺序识别，跨页例外条款仍可能断开 | 页区、表头、脚注和条文版本关联。中，算力及校对 | 核原页后手录。业务样本：取跨页表样本，试验：逐格核及反查原文 |
+| TECH-K02 A 指定资料集的关键词、向量混合检索 | [Azure AI Search 混合排序](https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking)和[过滤](https://learn.microsoft.com/en-us/AZURE/search/vector-search-filters)支撑候选召回 | 分类、索引粒度与先验范围限制。中，索引及托管 | 按目录原文查找。试验：用近义词、同号异版与禁见项测试 |
+| TECH-K03 B 项目适用、例外、冲突与历史追溯 | [规则表](https://docs.camunda.io/docs/components/modeler/dmn/decision-table-rule/)能匹配已给条件，[时态表](https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal-tables?view=sql-server-ver15)保留历史，[检索研究](https://aclanthology.org/2023.findings-emnlp.467/)说明需核实引用 | 管理适用对象、地区、阶段、有效期、授权例外与冲突责任。高，持续维护 | 并列原文，标准责任人裁明。业务样本：查换版实例，试验：测在途项目及历史回放 |
+| TECH-K04 B 历史问题归类、案例复用与经验审定 | [混合检索](https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking)、[人工任务](https://docs.camunda.io/docs/components/modeler/bpmn/user-tasks/)可找相似项、交人审 | 按问题身份去多轮回复，保留根因、反例、可见域与撤销。中，脱敏及复审 | 专业人编目。试验：用同症异因、同因异名及撤回案例测错并、漏并和越权 |
+| TECH-F01 A 指定格式在线浏览与人工批注 | [PDF.js](https://github.com/mozilla/pdf.js/)渲染 PDF，[Autodesk APS](https://aps.autodesk.com/en/docs/model-derivative/v2/overview)转换到浏览器视图，[BIMFACE](https://bimface.com/developer-guide/878)支持矢量图或模型批注 | 分别保存原件版、页区、视图和批注人。中，转码与平台授权 | 原软件打开后人工记页。试验：验重进定位、字体与图层显隐 |
+| TECH-F02 A 合适授权下的 DWG/DXF 文件读写 | [Autodesk RealDWG](https://aps.autodesk.com/developer/overview/realdwg-api)、[发行方部署限制](https://www.techsoft3d.com/oem/realdwg/)只作桌面能力参照 | 客户桌面导出与服务端适配分开评估。高，商业授权 | 取已核对的 PDF、DXF 与目录。试验：比外参缺失、自定义对象和字体替换 |
+| TECH-F03 A 规范 DXF 块、属性与尺寸字段 | [ezdxf INSERT](https://ezdxf.readthedocs.io/en/stable/blocks/insert.html)有块引用及属性，[DIMENSION](https://ezdxf.readthedocs.io/en/stable/dxfentities/dimension.html)允许覆盖文字、实测字段可能缺失 | 读插入点、缩放、旋转并分列显示值与几何值。中，格式回归 | 在 CAD 复量。试验：测嵌套块、单位变化、改写尺寸 |
+| TECH-F04 B DWG 多图框、图号目录与类型 | [BIMFACE 图纸说明](https://doc.bimface.com/docs/model-viewer/v1/developers-guide/drawing-introduction.html)有标准图框拆分、图层、图元和视口标识，[更新日志](https://doc.bimface.com/developer-updates)提及多行图名 | 合并目录与图签，层名和标题辅助分类，非标准布局另核。中，转换与模板维护 | 人指定页、图号和类别。试验：用多框、重号、改号及跨布局样本查错配 |
+| TECH-F05 A 数字 PDF 基本字符和线段 | [pdfplumber](https://github.com/jsvine/pdfplumber/blob/stable/README.md)列出字符、线及矩形对象，不含 CAD 原语义 | 保留页面坐标和裁切旋转。低，解析与缓存 | 转曲、栅格内容转人工或 OCR。试验：混合页逐区核对 |
+| TECH-F06 C 扫描图标高、引线、图例与表格还原 | [版面识别](https://paddlepaddle.github.io/PaddleX/3.8/pipeline_usage/tutorials/ocr_pipelines/PP-StructureV3.html)和[千问视觉模型说明](https://help.aliyun.com/zh/model-studio/qwen3-vl-plus)提供候选，不能证明数值与引线归属 | 分区识别，关联单位、符号、对象与原图。高，图像推理和校核 | 放大原图双核，模糊则求补件。试验：测负号、小数点、倾斜、密集线及手改 |
+| TECH-F07 A 符合约定的 IFC 几何和属性读取 | [IfcOpenShell 几何遍历](https://docs.ifcopenshell.org/ifcopenshell/geometry_iterator.html)、[属性读取](https://docs.ifcopenshell.org/ifcopenshell-python/code_examples.html)，不代表专有 BIM 原文件等价导出 | 留构件标识、单位和坐标变换。中，内存与格式兼容 | 回原模型核验。试验：检查缺属性、链接模型和重导后身份 |
+| TECH-F08 B 按预定义要求验模型交付 | [buildingSMART IDS](https://www.buildingsmart.org/Standards/Bsi-Standards/Information-Delivery-Specification-Ids/)配[IfcTester](https://docs.ifcopenshell.org/ifctester.html)能验 IFC 信息要求 | 转写获准要求，限定对象与版本。中，规则编制 | 人核提交表。试验：测缺属性、例外及错误分类，不能外推到空间品质 |
+| TECH-F09 A 人工比版与支持范围内的图元差异 | [Autodesk Docs 并排与叠加](https://help.autodesk.com/cloudhelp/ENU/Docs-Files/files/files-view/files-viewer-additional-tools/Compare_Files.html)、[BIMFACE 差异图元](https://bimface.com/developer-guide/869)、[AutoCAD 比较限制](https://help.autodesk.com/cloudhelp/2025/ENU/AutoCAD-Core/files/GUID-3D918CC7-4FB7-4951-8F04-C2434DFD04A2.htm)各有边界 | 用户选对图与版本，标出未覆盖项。中，云转换、对比和数据许可 | 人工并看原版。试验：对照已知增删改与不支持对象 |
+| TECH-F10 C 自动跨图、跨专业定位与跨版配准 | [BCF 议题视点](https://github.com/buildingSMART/BCF-API)能传已知位置，[ICCV FloorPlanCAD](https://openaccess.thecvf.com/content/ICCV2021/papers/Fan_FloorPlanCAD_A_Large-Scale_CAD_Drawing_Dataset_for_Panoptic_Symbol_Spotting_ICCV_2021_paper.pdf#page=1)研究建筑平面符号识别 | 解读索引和节点，核坐标、比例、裁切、拆并图与重编号。高，标注及几何研发 | 人工配对并降至图页。试验：留出不同院样本核错页、漏链、偏移 |
+| TECH-F11 B 原件、派生件和大图处理恢复 | [指定版读取](https://docs.aws.amazon.com/AmazonS3/latest/userguide/RetrievingObjectVersions.html)、[上传续传](https://help.aliyun.com/zh/oss/user-guide/resumable-upload)、[任务进度](https://docs.langchain.com/oss/python/langgraph/persistence)分别可用 | 原件→转换版→区域→识别结果逐版留来源、参数、校正与缺页。高，缓存及补算 | 核目录后按页接续。试验：中断转码、撤权、换解析器，核旧证据可追溯性 |
 
 ### 市场技术研究证据｜景观专业审查，按可交付动作定级（编号仅对应市场证据）
 
-以下均属候选组合。P2-03 负责确定检查对象、合格依据和专业对照结果，P2-02 补阶段及变更关系。末列方法留待 P3。专业人始终确认结论。格式齐全、结构化字段可核时的 B 级，不能套用于任意来源的非结构化原件。
+以下均属候选组合。专业能力设计确定检查对象、合格依据和专业对照结果；领域业务设计确定阶段及变更关系。末列方法须以授权样本进行技术试验。专业人始终确认结论。格式齐全、结构化字段可核时的 B 级，不能套用于任意来源的非结构化原件。
 
 | 编号 · 专业需求和分级 | 已存在的能力与止步点 | REDI 需解决 · 难度及成本 | 失败替代与后续验证 |
 |---|---|---|---|
@@ -736,7 +736,7 @@ REDI 应分别评价业务价值、专业质量、证据质量、任务执行质
 | TECH-L14 B 变更影响清单 | [变动通知](https://help.aliyun.com/zh/oss/user-guide/real-time-processing-file-changes-oss-event-notifications)、[议题与视点](https://github.com/buildingSMART/BCF-API)可支撑已登记引用链 | 扩展到已发图、在办审批及接收人，防止漏登记。中，关系维护 | 按发图簿逐个查证。模拟 B3 生效、漏链和旧图未收回 |
 | TECH-L15 B 整改对照，C 自动判定有无遗漏 | [图元差异](https://bimface.com/developer-guide/869)、[比较限制](https://help.autodesk.com/cloudhelp/2025/ENU/AutoCAD-Core/files/GUID-3D918CC7-4FB7-4951-8F04-C2434DFD04A2.htm)只覆盖部分变动 | 以 Q17 要求逐条对照总平与详图，区分标注修改和实际整改。高，配准与复审 | 人核原意见、反证和新影响。故意只改一处，核错误关闭与漏项 |
 | TECH-L16 B 品质讨论材料，D 通用审美裁定 | [视觉模型](https://help.aliyun.com/zh/model-studio/qwen3-vl-plus)可作图像描述候选，[路径工具](https://help.autodesk.com/cloudhelp/2025/ENU/Revit-Analyze/files/GUID-84C3AD28-8F10-4468-AD06-D740F81D7FC3.htm)可辅助路线讨论 | 对齐视角、时间、任务意图与方案取舍。中，图像调用和专业时间 | 并排看原图、样板与使用反馈。盲测是否遗漏设计意图，不用一致偏好证明正确 |
-| TECH-L17 D 凭任意一套图保证全面合规、无漏项 | [图元限制](https://help.autodesk.com/cloudhelp/2025/ENU/AutoCAD-Core/files/GUID-3D918CC7-4FB7-4951-8F04-C2434DFD04A2.htm)、[路径限制](https://help.autodesk.com/cloudhelp/2025/ENU/Revit-Analyze/files/GUID-84C3AD28-8F10-4468-AD06-D740F81D7FC3.htm)、[排水模型输入](https://www.epa.gov/water-research/storm-water-management-model-swmm)分别显示基础前提 | 既缺完整观察条件也缺责任授权，不投入自动签发开发 | 人工专业复核、风险决定和发布分离。P3 反测缺证、盲区及越权时必须停止相应判断 |
+| TECH-L17 D 凭任意一套图保证全面合规、无漏项 | [图元限制](https://help.autodesk.com/cloudhelp/2025/ENU/AutoCAD-Core/files/GUID-3D918CC7-4FB7-4951-8F04-C2434DFD04A2.htm)、[路径限制](https://help.autodesk.com/cloudhelp/2025/ENU/Revit-Analyze/files/GUID-84C3AD28-8F10-4468-AD06-D740F81D7FC3.htm)、[排水模型输入](https://www.epa.gov/water-research/storm-water-management-model-swmm)分别显示基础前提 | 既缺完整观察条件也缺责任授权，不投入自动签发开发 | 人工专业复核、风险决定和发布分离。试验：反测缺证、盲区及越权时必须停止相应判断 |
 
 ### 市场技术研究证据｜成本与许可，按使用路径拆算（编号仅对应市场证据）
 
@@ -754,7 +754,7 @@ REDI 应分别评价业务价值、专业质量、证据质量、任务执行质
 
 ## 9. 部署运维
 
-部署运维、迁移、回退、备份恢复与运行观测由批准的工程方案实现，P5 前须另获明确授权。
+部署运维、迁移、回退、备份恢复与运行观测由批准的工程方案实现，生产实施前须另获明确授权。
 
 ### 数据可靠性、备份与可观测性
 
@@ -766,7 +766,7 @@ REDI 应分别评价业务价值、专业质量、证据质量、任务执行质
 
 #### 备份与恢复
 
-P3 应按数据重要性、恢复时间目标（RTO）和恢复点目标（RPO）制定备份策略。业务定义、正式成果、关键任务记录、知识版本和审计数据应有明确的备份与恢复优先级。备份加密、保留期限、恢复权限和恢复操作审计由 A08 确定。
+技术详细设计应按数据重要性、恢复时间目标（RTO）和恢复点目标（RPO）制定备份策略。业务定义、正式成果、关键任务记录、知识版本和审计数据应有明确的备份与恢复优先级。备份加密、保留期限、恢复权限和恢复操作审计由 A08 确定。
 
 #### 可观测性
 
