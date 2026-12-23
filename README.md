@@ -2,7 +2,7 @@
 
 REDI（Real Estate Development Intelligence，房地产开发智能平台）面向房地产开发企业，以多智能体协作为基础，首期验证住宅景观设计管理全生命周期。
 
-了解产品先读 **[RDA-01 价值战略与总体产品架构](architecture/RDA-01_价值战略与总体产品架构.md)**；开始任务读 **[PLAN](tasks/PLAN.md) 第 8 节**，并遵循 [AGENTS](AGENTS.md)。
+了解产品先读 **[RDA-01 价值战略与总体产品架构](architecture/RDA-01_价值战略与总体产品架构.md)**；开始任务按 [AGENTS](AGENTS.md) 核验 main 最新 HEAD，读取 **[PLAN](tasks/PLAN.md) 第 8 节、适用阶段及目标任务的具体执行、授权和验收条款**，以及相关设计章节；仅在需要时按 PLAN 指定读取专项执行依据。
 
 ## 长期设计与治理（7＋1＋1）
 
@@ -10,7 +10,7 @@ REDI（Real Estate Development Intelligence，房地产开发智能平台）面�
 |---|---|
 | [RDA-00 项目治理与权威章程](architecture/RDA-00_项目治理与权威章程.md) | 项目治理、权威、决策与验收 |
 | [RDA-01 价值战略与总体产品架构](architecture/RDA-01_价值战略与总体产品架构.md) | 产品使命、战略、五层八域、X01—X20 跨域合同 |
-| [RDA-02 产品功能与用户体验架构](architecture/RDA-02_产品功能与用户体验架构.md) | 角色、工作空间、功能、J01—J09 旅程与体验验收 |
+| [RDA-02 产品功能与用户体验架构](architecture/RDA-02_产品功能与用户体验架构.md) | 角色、工作空间、功能、可交付产品能力、J01—J09 旅程与体验验收 |
 | [RDA-03 业务与企业管理架构](architecture/RDA-03_业务与企业管理架构.md) | 业态、企业管理、项目流程、业务治理 |
 | [RDA-04 Agent与专业能力架构](architecture/RDA-04_Agent与专业能力架构.md) | 专业方法、能力复用、Agent 协作语义 |
 | [RDA-05 知识与数据架构](architecture/RDA-05_知识与数据架构.md) | 知识、文件、对象、状态事件、证据版本与数据合同 |
