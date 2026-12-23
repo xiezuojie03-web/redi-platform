@@ -1,45 +1,39 @@
-# REDI｜产品设计与研发入口
+# REDI｜统一设计架构与研发入口
 
-了解产品先读 **[产品总体设计](30_PRODUCT/产品总体设计.md)**。查任务与验收只读 [PLAN](10_EXECUTION/PLAN.md) §8。此页只导航，不登记状态。
+REDI（Real Estate Development Intelligence，房地产开发智能平台）面向房地产开发企业，以多智能体协作为基础，首期验证住宅景观设计管理全生命周期。
 
-## 产品设计体系
+了解产品先读 **[RDA-01 价值战略与总体产品架构](architecture/RDA-01_价值战略与总体产品架构.md)**；开始任务读 **[PLAN](tasks/PLAN.md) 第 8 节**，并遵循 [AGENTS](AGENTS.md)。
 
-|要回答的问题|长期维护文件|
+## 长期设计与治理（7＋1＋1）
+
+| 文件 | 唯一详细设计职责 |
 |---|---|
-|产品是什么，服务谁，各部分怎样连接|[产品总体设计](30_PRODUCT/产品总体设计.md)|
-|用户从哪里开始，工作如何继续|[工作空间与用户旅程](30_PRODUCT/工作空间与用户旅程.md)|
-|企业如何建立体系并落实到项目|[企业设计管理体系](30_PRODUCT/企业设计管理体系.md)|
-|企业怎样选择、修改、发布流程|[企业流程配置与运行](30_PRODUCT/企业流程配置与运行.md)|
-|住宅景观项目如何组织和交接|[住宅景观业务模型](30_PRODUCT/住宅景观业务模型.md)|
-|专业人员如何判断、验证并调用能力|[住宅景观专业能力](30_PRODUCT/住宅景观专业能力.md)|
+| [RDA-00 项目治理与权威章程](architecture/RDA-00_项目治理与权威章程.md) | 项目治理、权威、决策与验收 |
+| [RDA-01 价值战略与总体产品架构](architecture/RDA-01_价值战略与总体产品架构.md) | 产品使命、战略、五层八域、X01—X20 跨域合同 |
+| [RDA-02 产品功能与用户体验架构](architecture/RDA-02_产品功能与用户体验架构.md) | 角色、工作空间、功能、J01—J09 旅程与体验验收 |
+| [RDA-03 业务与企业管理架构](architecture/RDA-03_业务与企业管理架构.md) | 业态、企业管理、项目流程、业务治理 |
+| [RDA-04 Agent与专业能力架构](architecture/RDA-04_Agent与专业能力架构.md) | 专业方法、能力复用、Agent 协作语义 |
+| [RDA-05 知识与数据架构](architecture/RDA-05_知识与数据架构.md) | 知识、文件、对象、状态事件、证据版本与数据合同 |
+| [RDA-06 软件工程与运行架构](architecture/RDA-06_软件工程与运行架构.md) | 软件技术、运行、安全、质量与运维 |
+| [住宅景观业务与能力设计规范](architecture/domains/residential/住宅景观业务与能力设计规范.md) | 住宅景观 L01—L13、K01—K23、业务证据与验收边界 |
+| [DECISION_REGISTER](decisions/DECISION_REGISTER.md) | 正式决策与批准状态 |
 
-## 平台通用架构
+RDA-00 是 REDI 项目治理；企业内部业务管理由 RDA-03 定义；运行治理由 RDA-06 定义。五层逻辑架构、八域及接口编号不随文件整合改变。领域实例不能覆盖通用语义或其他企业制度。
 
-- [01_总体架构总纲](20_ARCHITECTURE/01_总体架构总纲.md)
-- [01_产品与体验架构](20_ARCHITECTURE/01_产品与体验架构.md)
-- [02_业态业务架构](20_ARCHITECTURE/02_业态业务架构.md)
-- [03_专业能力架构](20_ARCHITECTURE/03_专业能力架构.md)
-- [04_管理与流程架构](20_ARCHITECTURE/04_管理与流程架构.md)
-- [05_多智能体协作架构](20_ARCHITECTURE/05_多智能体协作架构.md)
-- [06_知识与经验架构](20_ARCHITECTURE/06_知识与经验架构.md)
-- [07_数据与技术架构](20_ARCHITECTURE/07_数据与技术架构.md)
-- [08_治理与质量架构](20_ARCHITECTURE/08_治理与质量架构.md)
-- [09_跨域接口与追溯矩阵](20_ARCHITECTURE/09_跨域接口与追溯矩阵.md)
+## 研发执行
 
-例如修改概念评审，先查企业流程及住宅业务 L05，再看 K17—19 和旅程 J04—06。只改变审批层级时保留专业方法。若改变通用状态语义，再同步 A04、A08 与跨域接口。
+[PLAN](tasks/PLAN.md) 是唯一总体执行计划。研究与验证档案以任务编号归档，历史内容不再承担现行设计权威：
 
-## 治理与研发执行体系
+- [00_架构文件体系与研究路线](tasks/P1/P1-00_架构文件体系与研究路线.md)
+- [10_P1架构完整性核验报告](tasks/P1/P1-10_架构完整性核验报告.md)
+- [P2-00_产品总体形态与核心体验构想](tasks/P2/P2-00_产品总体形态与核心体验构想.md)
+- [P2-00_市场技术证据矩阵](tasks/P2/P2-00_市场技术证据矩阵.md)
+- [P2-01A_企业设计管理体系全生命周期](tasks/P2/P2-01A_企业设计管理体系全生命周期.md)
+- [P2-01B_企业自主流程设计、配置与运行机制](tasks/P2/P2-01B_企业自主流程设计、配置与运行机制.md)
+- [P2-01_集团设计管理体系与项目执行关系](tasks/P2/P2-01_集团设计管理体系与项目执行关系.md)
+- [P2-02_住宅景观设计管理全生命周期](tasks/P2/P2-02_住宅景观设计管理全生命周期.md)
+- [P2-03_景观专业工作与能力体系](tasks/P2/P2-03_景观专业工作与能力体系.md)
 
-[PROJECT_CHARTER](00_GOVERNANCE/PROJECT_CHARTER.md) · [PRODUCT_PRINCIPLES](00_GOVERNANCE/PRODUCT_PRINCIPLES.md) · [DECISION_REGISTER](00_GOVERNANCE/DECISION_REGISTER.md) · [DOCUMENT_AUTHORITY](00_GOVERNANCE/DOCUMENT_AUTHORITY.md) · [AGENTS](AGENTS.md) · [PLAN](10_EXECUTION/PLAN.md)
+- [统一设计架构重构核验记录](tasks/P2/P2-R01_统一设计架构重构核验.md)
 
-研究和验收档案只用于追溯。旧文件内版本、路径及“当前”均指原轮次。技术矩阵原注明主文 §7，重组后的技术分析在归档主文 §8。
-
-- [00_架构文件体系与研究路线](10_EXECUTION/research/P1/00_架构文件体系与研究路线.md)
-- [10_P1架构完整性核验报告](10_EXECUTION/research/P1/10_P1架构完整性核验报告.md)
-- [P2-00_产品总体形态与核心体验构想](10_EXECUTION/research/P2/P2-00_产品总体形态与核心体验构想.md)
-- [P2-00_市场技术证据矩阵](10_EXECUTION/research/P2/P2-00_市场技术证据矩阵.md)
-- [P2-01_集团设计管理体系与项目执行关系](10_EXECUTION/research/P2/P2-01_集团设计管理体系与项目执行关系.md)
-- [P2-01A_企业设计管理体系全生命周期](10_EXECUTION/research/P2/P2-01A_企业设计管理体系全生命周期.md)
-- [P2-01B_企业自主流程设计、配置与运行机制](10_EXECUTION/research/P2/P2-01B_企业自主流程设计、配置与运行机制.md)
-- [P2-02_住宅景观设计管理全生命周期](10_EXECUTION/research/P2/P2-02_住宅景观设计管理全生命周期.md)
-- [P2-03_景观专业工作与能力体系](10_EXECUTION/research/P2/P2-03_景观专业工作与能力体系.md)
+历史设计位置与版本见[重构前 main](https://github.com/xiezuojie03-web/redi-platform/tree/098d72f9ea710a1ad3aefd42b66200716ae2beed)；原有状态和证据限制保留。在原任务编号内迭代；不因研发阶段增加平行设计架构。
