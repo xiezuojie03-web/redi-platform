@@ -123,6 +123,8 @@
 
 2026-12-23 Owner 进一步明确：现行设计应脱离研发历史与决策编号即可独立理解和执行；已批准内容以其有效设计条款表达，决策过程及 D-001—D-015 编号保留在本登记册（历史档案可保留原记录），本登记册反向定位条款。全部正式研发成果按唯一任务编号归档，包括已被设计吸收的成果。该调整不改变决策内容、原批准状态、任务断点或工程授权。
 
+2026-12-23 Owner 单独授权按 P2-R03 V0.2 §13 实施有限的架构表达与承接校准。D-005—007、D-011、D-015 的已批准语义、五层及八域职责、X/J/L/K 及证据身份保留；现行设计直接使用正式责任域和层名称，原域/层代号保留在历史档案和原决策正文中。合同职责澄清、产品能力与详细合同及工程验收承接在对应设计章节落实，非新增产品方向、业务制度、权限或工程授权；实际校准结果另待 Owner 整体验收。详见 [P2-R04 校准记录](../tasks/P2/P2-R04_架构语义编号体系及纵横向承接关系定点校准.md)。
+
 ## 2. 待研究事项——尚未形成决策
 
 以下为 P1 提出的研究主题，已形成的架构约束按对应架构文件执行。具体选项须结合后续样本与验证结果确定，本清单不重新开启 P1，也不构成选型批准。
@@ -152,15 +154,15 @@
 | REDI-D-004 | [RDA-03](../architecture/RDA-03_业务与企业管理架构.md) §4—7；[RDA-04](../architecture/RDA-04_Agent与专业能力架构.md) §5；[RDA-06](../architecture/RDA-06_软件工程与运行架构.md) §2—3 | 平台机制与企业/业态规则分离；不固化某业态的阶段审批 |
 | REDI-D-005 | [RDA-01](../architecture/RDA-01_价值战略与总体产品架构.md) §5；[RDA-04](../architecture/RDA-04_Agent与专业能力架构.md) §4—9；[RDA-06](../architecture/RDA-06_软件工程与运行架构.md) §3、§5—8 | 八域接口、角色与执行载体分离，验证协作和人工权责 |
 | REDI-D-006 | [RDA-01](../architecture/RDA-01_价值战略与总体产品架构.md) §5；[RDA-06](../architecture/RDA-06_软件工程与运行架构.md) §1 | 五层职责、跨层合同、治理贯穿；非固定调用或部署链 |
-| REDI-D-007 | [RDA-00](../architecture/RDA-00_项目治理与权威章程.md) §3；[RDA-01](../architecture/RDA-01_价值战略与总体产品架构.md) §5；RDA-02—06 各自责任章节 | 八域语义责任、X01—X20、对象与跨域冲突路径 |
+| REDI-D-007 | [RDA-00](../architecture/RDA-00_项目治理与权威章程.md) §3；[RDA-01](../architecture/RDA-01_价值战略与总体产品架构.md) §5；RDA-02—06 各自责任章节 | 八个正式语义责任域及其非职责、X01—X20、对象与跨域冲突路径；原代号仅供历史追溯 |
 | REDI-D-008 | [RDA-01](../architecture/RDA-01_价值战略与总体产品架构.md) §2—5、§7；[RDA-03](../architecture/RDA-03_业务与企业管理架构.md) §1、§3、§6；[住宅景观领域规范](../architecture/domains/residential/住宅景观业务与能力设计规范.md) §1—6 | 住宅×景观端到端闭环，必要跨专业关联，不固化为全平台唯一模式 |
 | REDI-D-009 | [RDA-00](../architecture/RDA-00_项目治理与权威章程.md) §1、§5—6；[RDA-06](../architecture/RDA-06_软件工程与运行架构.md) §8—9；[PLAN](../tasks/PLAN.md) §3—6 | 先设计与验证、工程准入另获授权；不得擅自生产实施 |
 | REDI-D-010 | [RDA-01](../architecture/RDA-01_价值战略与总体产品架构.md) §1—4、§8；[RDA-02](../architecture/RDA-02_产品功能与用户体验架构.md) §3—6；[RDA-03](../architecture/RDA-03_业务与企业管理架构.md) §4、§6—9；[RDA-04](../architecture/RDA-04_Agent与专业能力架构.md) §7、§9；[RDA-05](../architecture/RDA-05_知识与数据架构.md) §8；[住宅景观领域规范](../architecture/domains/residential/住宅景观业务与能力设计规范.md) §2—5 | 企业设计管理全生命周期，人类专业责任、持续质量及组织经验价值 |
-| REDI-D-011 | [RDA-00](../architecture/RDA-00_项目治理与权威章程.md) §6；[RDA-01](../architecture/RDA-01_价值战略与总体产品架构.md) §7；[RDA-02](../architecture/RDA-02_产品功能与用户体验架构.md) §8；[RDA-05](../architecture/RDA-05_知识与数据架构.md) §1、§9；[RDA-06](../architecture/RDA-06_软件工程与运行架构.md) §2、§8—9；[PLAN](../tasks/PLAN.md) §6 | 全局体验与逻辑数据协同、先验证关键技术、按完整业务分批交付 |
+| REDI-D-011 | [RDA-00](../architecture/RDA-00_项目治理与权威章程.md) §6；[RDA-01](../architecture/RDA-01_价值战略与总体产品架构.md) §7；[RDA-02](../architecture/RDA-02_产品功能与用户体验架构.md) §8；[RDA-05](../architecture/RDA-05_知识与数据架构.md) §1、§9；[RDA-06](../architecture/RDA-06_软件工程与运行架构.md) §2、§8—9；[PLAN](../tasks/PLAN.md) §6 | 全局体验与逻辑数据协同、可交付产品能力与详细工程承接、先验证关键技术、按完整业务分批真实验收 |
 | REDI-D-012 | [RDA-00](../architecture/RDA-00_项目治理与权威章程.md) §5 样本和证据授权、§6；[PLAN](../tasks/PLAN.md) §8、§9.6—9.7 | 任务启动、样本授权及验收边界归研发管理；不产生具体产品方案批准 |
 | REDI-D-013 | [RDA-03](../architecture/RDA-03_业务与企业管理架构.md) §4—7、§9；[RDA-05](../architecture/RDA-05_知识与数据架构.md) §4—6；[住宅景观领域规范](../architecture/domains/residential/住宅景观业务与能力设计规范.md) §1、§4—5；[PLAN](../tasks/PLAN.md) §9.5—9.6 | 制度优先、个案偏差与影响分流、复核及原点恢复 |
 | REDI-D-014 | [RDA-01](../architecture/RDA-01_价值战略与总体产品架构.md) §4—5；[RDA-03](../architecture/RDA-03_业务与企业管理架构.md) §3—5；[RDA-02](../architecture/RDA-02_产品功能与用户体验架构.md) §2—5；[住宅景观领域规范](../architecture/domains/residential/住宅景观业务与能力设计规范.md) §2、§4；[PLAN](../tasks/PLAN.md) §8、§9.5 | 自主设计企业流程，模板可选，不能越权发布；后续具体设计仍待验收 |
-| REDI-D-015 | [RDA-00](../architecture/RDA-00_项目治理与权威章程.md) §3—7；[PLAN](../tasks/PLAN.md) §7—8；[历史研发入口](../README.md#研发执行) | 统一设计、唯一执行计划、职责独立、设计直接表达约束，任务成果完整归档 |
+| REDI-D-015 | [RDA-00](../architecture/RDA-00_项目治理与权威章程.md) §3—7；[PLAN](../tasks/PLAN.md) §7—8；[历史研发入口](../README.md#研发执行) | 统一设计、唯一执行计划、职责独立、设计直接表达约束，任务成果完整归档；长期对象标识与纵向承接规则见 RDA-00 §3—6、RDA-02 §3/8、RDA-06 §2/8 |
 
 ## 4. 决策历史
 
